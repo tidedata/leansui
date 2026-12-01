@@ -1,0 +1,88 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>leanverify bench</title>
+<!--
+  The worker pool and the modules in a browser. Serve the repository root over HTTP with
+  `Cross-Origin-Opener-Policy: same-origin` and `Cross-Origin-Embedder-Policy: require-corp` (for the
+  SharedArrayBuffer ring; without them the pool posts copies) and open
+  /tools/wasm/bench.html?mods=build/leanverify.wasm,build/leanverify-simd.wasm
+  Results appear on the page, and are POSTed as JSON to ?post=URL if given.
+-->
+<pre id="out">running…</pre>
+<script type="module">
+import { createPool } from './leanverify-pool.mjs';
+import { detect } from './detect.mjs';
+
+const q = new URLSearchParams(location.search);
+const mods = (q.get('mods') || 'build/leanverify.wasm,build/leanverify-simd.wasm').split(',');
+const root = new URL('../../', location.href);
+const get = async (p) => new Uint8Array(await (await fetch(new URL(p, root))).arrayBuffer());
+const out = document.getElementById('out');
+const lines = [];
+const log = (s) => { lines.push(s); out.textContent = lines.join('\n'); };
+const u32le = (n) => { const b = new Uint8Array(4); new DataView(b.buffer).setUint32(0, n, true); return b; };
+const u64le = (n) => { const b = new Uint8Array(8); new DataView(b.buffer).setBigUint64(0, BigInt(n), true); return b; };
+const concat = (...a) => { const r = new Uint8Array(a.reduce((s, x) => s + x.length, 0)); let o = 0; for (const x of a) { r.set(x, o); o += x.length; } return r; };
+const hexb = (h) => Uint8Array.from(h.match(/../g).map((x) => parseInt(x, 16)));
+
+const result = { userAgent: navigator.userAgent, ...detect(), crossOriginIsolated, single: {}, pool: {} };
+log(`${navigator.userAgent}\nsimd ${result.simd}, shared memory ${result.sharedMemory}, ${result.cores} cores`);
+
+const bundle = await get('data/epochs/mainnet.epochs');
+const chk161 = await get('tests/fixtures/chk/342451161.chk');
+let com1304;
+for (const line of (await (await fetch(new URL('tests/fixtures/verify/committees.jsonl', root))).text()).trim().split('\n')) {
+  const o = JSON.parse(line);
+  if (o.epoch !== 1304) continue;
+  const p = [u64le(1304), u32le(o.keys.length)];
+  for (let i = 0; i < o.keys.length; i++) { p.push(hexb(o.keys[i])); p.push(u64le(o.stakes[i])); }
+  com1304 = concat(...p);
+}
+const walkReq = concat(new Uint8Array([0]), new Uint8Array(32), u32le(0), bundle);
+const chkReq = concat(new Uint8Array([2]), u32le(com1304.length), com1304, chk161);
+const clockId = new Uint8Array(32); clockId[31] = 6;
+const objReq = concat(new Uint8Array([0]), clockId, u64le(0xFFFFFFFFFFFFFFFFn), u32le(com1304.length), com1304, chk161);
+const big = new Uint8Array(16 << 20); for (let i = 0; i < big.length; i++) big[i] = (i * 2654435761) >>> 24;
+const cases = [['walk', 1, walkReq, 2], ['checkpoint', 2, chkReq, 7], ['object', 3, objReq, 7], ['sha256-16m', 5, big, 3], ['blake2b-16m', 4, big, 3]];
+
+// one instance each (a pool of one worker), the modules taking turns, best of N (ms inside the worker)
+const pools = [];
+for (const m of mods) pools.push(await createPool({ bytes: await get(m), size: 1 }));
+for (const [name, op, req, reps] of cases) {
+  const best = mods.map(() => Infinity);
+  for (let r = 0; r < reps; r++) {
+    for (let i = 0; i < mods.length; i++) {
+      const x = await pools[i].run(op, req);
+      if (x.status !== 0) throw new Error(`${mods[i]} ${name}: ${x.status}`);
+      best[i] = Math.min(best[i], x.ms);
+    }
+  }
+  result.single[name] = Object.fromEntries(mods.map((m, i) => [m, best[i]]));
+  log(`${name}: ${mods.map((m, i) => `${m} ${best[i].toFixed(1)} ms`).join(', ')}`);
+}
+for (const p of pools) p.close();
+
+// the pool, last module: the bundle walk and 16 checkpoints over 1, 2, 4, 8 workers
+const last = await get(mods[mods.length - 1]);
+for (const ring of result.sharedMemory ? ['on', 'off'] : ['off']) {
+  for (const size of [1, 2, 4, 8]) {
+    const pool = await createPool({ bytes: last, size, ring });
+    let walk = Infinity, chk = Infinity;
+    for (let r = 0; r < 2; r++) {
+      const w = await pool.bundleWalk(bundle);
+      if (w.status !== 0) throw new Error(w.error);
+      walk = Math.min(walk, w.ms);
+      const t0 = performance.now();
+      const rs = await pool.runMany(2, Array(16).fill(chkReq));
+      if (rs.some((x) => x.status !== 0)) throw new Error('checkpoint');
+      chk = Math.min(chk, performance.now() - t0);
+    }
+    pool.close();
+    result.pool[`${pool.mode}-${size}`] = { walk, checkpoints16: chk };
+    log(`pool ${pool.mode} x${size}: walk ${walk.toFixed(0)} ms, 16 checkpoints ${chk.toFixed(0)} ms`);
+  }
+}
+log('done');
+if (q.get('post')) await fetch(q.get('post'), { method: 'POST', body: JSON.stringify(result) });
+document.title = 'done';
+</script>

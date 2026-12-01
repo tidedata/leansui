@@ -1,0 +1,14 @@
+epoch 0 committee from the genesis checkpoint: 100 members, equal to committees.jsonl
+epoch 1 committee from checkpoint 9769: 100 members, equal to committees.jsonl
+epoch 1304 committee from checkpoint 342451160: 125 members, equal to committees.jsonl
+  ok: 87
+  epoch_mismatch: 37
+  bad_signature: 36
+  decode: 12
+  insufficient_stake: 29
+  bad_bitmap: 24
+  digest_mismatch: 75
+  chain_break: 39
+339 of 339 verdicts equal Mysten's
+chain: 9769 (epoch 0) ok; 9770 (epoch 1) ok;
+chain: 342451157 (epoch 1303) ok; 342451158 (epoch 1303) ok; 342451159 (epoch 1303) ok; 342451160 (epoch 1303) ok; 342451161 (epoch 1304) ok;

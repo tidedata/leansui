@@ -1,0 +1,20 @@
+genesis packages=3 modules=63 ok_v1=63 ok_v142=63 names=63 roundtrip=63
+genesis totals: structs=91 functions=745 bytecodes=12444
+negative & edge cases:
+  empty: err(BAD_MAGIC=3002)
+  bad magic: err(BAD_MAGIC=3002)
+  unpub default: err(BAD_MAGIC=3002)
+  unpub allowed: ok(v=6,pub=false,mods=1)
+  version 0: err(UNKNOWN_VERSION=3003)
+  version 8: err(UNKNOWN_VERSION=3003)
+  v7 no flavor: err(UNKNOWN_VERSION=3003)
+  trailing strict: err(TRAILING_BYTES=3026)
+  trailing lax: ok(v=6,pub=true,mods=1)
+  unknown table 0x09: err(UNKNOWN_TABLE_TYPE=3004)
+  no module handles: err(NO_MODULE_HANDLES=1068 idx=(ModuleHandle,0))
+  bad self handle: err(INDEX_OUT_OF_BOUNDS=1001 idx=(ModuleHandle,5))
+  tp 65536 LEGACY (v141): err(UNKNOWN_INVARIANT_VIOLATION_ERROR=2000)
+  tp 65536 V1 (v142): err(MALFORMED=3001)
+  v7 enum under pv54 (max=6): err(UNKNOWN_VERSION=3003)
+  v7 enum under pv55 (max=7): ok(v=7,pub=true,mods=1)
+  v7 enum details: name=e_mod enums=1 variants=2 jts=1 roundtrip=true

@@ -1,0 +1,167 @@
+authenticator state 342086723: 63 JWKs, first auth.evefrontier.com 0PUhtSQEPJuCPJo2evwpo1At9aE
+checkpoint 0: epoch 0, protocol 4, 1 transactions, flags zkms=false pkms=false strict=false legacy=false delta=0
+  tx 0 Genesis signers 1 sigs ed25519: ok [0]
+  batch: ok after 1 transactions
+checkpoint 9769: epoch 0, protocol 4, 2 transactions, flags zkms=false pkms=false strict=false legacy=false delta=0
+  tx 0 ConsensusCommitPrologue signers 1 sigs ed25519: ok [0]
+  tx 1 ChangeEpoch signers 1 sigs ed25519: ok [0]
+  batch: ok after 2 transactions
+checkpoint 9770: epoch 1, protocol 4, 1 transactions, flags zkms=false pkms=false strict=false legacy=false delta=0
+  tx 0 ConsensusCommitPrologue signers 1 sigs ed25519: ok [0]
+  batch: ok after 1 transactions
+checkpoint 342451157: epoch 1303, protocol 140, 35 transactions, flags zkms=true pkms=true strict=true legacy=true delta=30
+  tx 0 RandomnessStateUpdate signers 1 sigs ed25519: ok [0]
+  tx 1 ProgrammableSystemTransaction signers 1 sigs ed25519: ok [0]
+  tx 2 ConsensusCommitPrologueV4 signers 1 sigs ed25519: ok [0]
+  tx 11 ProgrammableSystemTransaction signers 1 sigs ed25519: ok [0]
+  tx 12 ProgrammableSystemTransaction signers 1 sigs ed25519: ok [0]
+  tx 13 ConsensusCommitPrologueV4 signers 1 sigs ed25519: ok [0]
+  tx 22 ProgrammableSystemTransaction signers 1 sigs ed25519: ok [0]
+  tx 23 ProgrammableSystemTransaction signers 1 sigs ed25519: ok [0]
+  tx 24 ConsensusCommitPrologueV4 signers 1 sigs ed25519: ok [0]
+  tx 33 ProgrammableSystemTransaction signers 1 sigs ed25519: ok [0]
+  tx 34 ProgrammableSystemTransaction signers 1 sigs ed25519: ok [0]
+  batch: ok after 35 transactions
+checkpoint 342451158: epoch 1303, protocol 140, 17 transactions, flags zkms=true pkms=true strict=true legacy=true delta=30
+  tx 0 ConsensusCommitPrologueV4 signers 1 sigs ed25519: ok [0]
+  tx 2 ProgrammableSystemTransaction signers 1 sigs ed25519: ok [0]
+  tx 3 ConsensusCommitPrologueV4 signers 1 sigs ed25519: ok [0]
+  tx 8 ProgrammableSystemTransaction signers 1 sigs ed25519: ok [0]
+  tx 9 ProgrammableSystemTransaction signers 1 sigs ed25519: ok [0]
+  tx 10 ConsensusCommitPrologueV4 signers 1 sigs ed25519: ok [0]
+  tx 13 ProgrammableTransaction signers 2 sigs ed25519+secp256k1: ok [0,1]
+  tx 15 ProgrammableSystemTransaction signers 1 sigs ed25519: ok [0]
+  tx 16 ProgrammableSystemTransaction signers 1 sigs ed25519: ok [0]
+  batch: ok after 17 transactions
+checkpoint 342451159: epoch 1303, protocol 140, 26 transactions, flags zkms=true pkms=true strict=true legacy=true delta=30
+  tx 0 ConsensusCommitPrologueV4 signers 1 sigs ed25519: ok [0]
+  tx 2 ProgrammableSystemTransaction signers 1 sigs ed25519: ok [0]
+  tx 3 ConsensusCommitPrologueV4 signers 1 sigs ed25519: ok [0]
+  tx 6 ProgrammableSystemTransaction signers 1 sigs ed25519: ok [0]
+  tx 7 ProgrammableSystemTransaction signers 1 sigs ed25519: ok [0]
+  tx 8 RandomnessStateUpdate signers 1 sigs ed25519: ok [0]
+  tx 9 ProgrammableTransaction signers 1 sigs zklogin: ok [0]
+  tx 10 ProgrammableSystemTransaction signers 1 sigs ed25519: ok [0]
+  tx 11 ProgrammableSystemTransaction signers 1 sigs ed25519: ok [0]
+  tx 12 ConsensusCommitPrologueV4 signers 1 sigs ed25519: ok [0]
+  tx 15 ProgrammableTransaction signers 2 sigs ed25519+ed25519: ok [0,1]
+  tx 16 ProgrammableSystemTransaction signers 1 sigs ed25519: ok [0]
+  tx 17 ProgrammableSystemTransaction signers 1 sigs ed25519: ok [0]
+  tx 18 ConsensusCommitPrologueV4 signers 1 sigs ed25519: ok [0]
+  tx 24 ProgrammableSystemTransaction signers 1 sigs ed25519: ok [0]
+  tx 25 ProgrammableSystemTransaction signers 1 sigs ed25519: ok [0]
+  batch: ok after 26 transactions
+checkpoint 342451160: epoch 1303, protocol 140, 30 transactions, flags zkms=true pkms=true strict=true legacy=true delta=30
+  tx 0 ConsensusCommitPrologueV4 signers 1 sigs ed25519: ok [0]
+  tx 3 ProgrammableTransaction signers 2 sigs ed25519+secp256k1: ok [0,1]
+  tx 8 ProgrammableTransaction signers 2 sigs ed25519+ed25519: ok [0,1]
+  tx 9 ProgrammableTransaction signers 2 sigs ed25519+ed25519: ok [0,1]
+  tx 11 ProgrammableSystemTransaction signers 1 sigs ed25519: ok [0]
+  tx 12 ProgrammableSystemTransaction signers 1 sigs ed25519: ok [0]
+  tx 13 ConsensusCommitPrologueV4 signers 1 sigs ed25519: ok [0]
+  tx 19 ProgrammableSystemTransaction signers 1 sigs ed25519: ok [0]
+  tx 20 ProgrammableSystemTransaction signers 1 sigs ed25519: ok [0]
+  tx 21 ConsensusCommitPrologueV4 signers 1 sigs ed25519: ok [0]
+  tx 27 ProgrammableSystemTransaction signers 1 sigs ed25519: ok [0]
+  tx 28 ProgrammableSystemTransaction signers 1 sigs ed25519: ok [0]
+  tx 29 EndOfEpochTransaction signers 1 sigs : SignerSignatureNumberMismatch []
+  batch: ok after 30 transactions
+checkpoint 342451161: epoch 1304, protocol 141, 15 transactions, flags zkms=true pkms=true strict=true legacy=true delta=30
+  tx 0 ConsensusCommitPrologueV4 signers 1 sigs ed25519: ok [0]
+  tx 13 ProgrammableSystemTransaction signers 1 sigs ed25519: ok [0]
+  tx 14 ProgrammableSystemTransaction signers 1 sigs ed25519: ok [0]
+  batch: ok after 15 transactions
+77 of 77 user transactions valid
+tx 1 (ed25519):
+  as stored          ok
+  s flipped          InvalidSignature
+  key flipped        IncorrectSigner
+  flag 0 -> 2        parse:InvalidSignature
+  truncated          parse:InvalidSignature
+  message flipped    InvalidSignature
+  other author       IncorrectSigner
+  no signatures      SignerSignatureNumberMismatch
+  one too many       SignerSignatureNumberMismatch
+tx 4 (ed25519):
+  as stored          ok
+  s flipped          InvalidSignature
+  key flipped        KeyConversionError
+  flag 0 -> 2        parse:InvalidSignature
+  truncated          parse:InvalidSignature
+  message flipped    InvalidSignature
+  other author       IncorrectSigner
+  no signatures      SignerSignatureNumberMismatch
+  one too many       SignerSignatureNumberMismatch
+tx 5 (ed25519):
+  as stored          ok
+  s flipped          InvalidSignature
+  key flipped        KeyConversionError
+  flag 0 -> 2        parse:InvalidSignature
+  truncated          parse:InvalidSignature
+  message flipped    InvalidSignature
+  other author       IncorrectSigner
+  no signatures      SignerSignatureNumberMismatch
+  one too many       SignerSignatureNumberMismatch
+tx 6 (ed25519):
+  as stored          ok
+  s flipped          InvalidSignature
+  key flipped        KeyConversionError
+  flag 0 -> 2        parse:InvalidSignature
+  truncated          parse:InvalidSignature
+  message flipped    InvalidSignature
+  other author       IncorrectSigner
+  no signatures      SignerSignatureNumberMismatch
+  one too many       SignerSignatureNumberMismatch
+tx 7 (ed25519):
+  as stored          ok
+  s flipped          InvalidSignature
+  key flipped        IncorrectSigner
+  flag 0 -> 2        parse:InvalidSignature
+  truncated          parse:InvalidSignature
+  message flipped    InvalidSignature
+  other author       IncorrectSigner
+  no signatures      SignerSignatureNumberMismatch
+  one too many       SignerSignatureNumberMismatch
+tx 11 (ed25519):
+  as stored          ok
+  s flipped          InvalidSignature
+  key flipped        KeyConversionError
+  flag 0 -> 2        parse:InvalidSignature
+  truncated          parse:InvalidSignature
+  message flipped    InvalidSignature
+  other author       IncorrectSigner
+  no signatures      SignerSignatureNumberMismatch
+  one too many       SignerSignatureNumberMismatch
+tx 12 (ed25519):
+  as stored          ok
+  s flipped          InvalidSignature
+  key flipped        KeyConversionError
+  flag 0 -> 2        parse:InvalidSignature
+  truncated          parse:InvalidSignature
+  message flipped    InvalidSignature
+  other author       IncorrectSigner
+  no signatures      SignerSignatureNumberMismatch
+  one too many       SignerSignatureNumberMismatch
+tx 13 (ed25519):
+  as stored          ok
+  s flipped          InvalidSignature
+  key flipped        IncorrectSigner
+  flag 0 -> 2        parse:InvalidSignature
+  truncated          parse:InvalidSignature
+  message flipped    InvalidSignature
+  other author       IncorrectSigner
+  no signatures      SignerSignatureNumberMismatch
+  one too many       SignerSignatureNumberMismatch
+  sponsored, swapped ok [1,0]
+  sponsor missing    SignerSignatureAbsent
+tx 14 (ed25519):
+  as stored          ok
+  s flipped          InvalidSignature
+  key flipped        KeyConversionError
+  flag 0 -> 2        parse:InvalidSignature
+  truncated          parse:InvalidSignature
+  message flipped    InvalidSignature
+  other author       IncorrectSigner
+  no signatures      SignerSignatureNumberMismatch
+  one too many       SignerSignatureNumberMismatch
+jwk update: k1 nOld, k2 nA, 2 keys

@@ -1,0 +1,11 @@
+gas_math: ok
+cp_0: matched=1/1 mismatch=0
+cp_9770: matched=1/1 mismatch=0
+cp_9769: executed=2 matched=2 mismatch=0 unsup=0
+modern_ccp: matched=14 mismatch=0
+ptb_split_transfer: ok written=2 comp=1000000 stor=1976000
+ptb_merge_coins: ok comp=1000000 rebate=1975802
+ptb_movecall_0x2: ok written=2 comp=1000000
+ptb_abort_rollback: ok comp=1000000
+ccp_v4: ok lamport=43 fx_len=216
+ALL SUI EXEC TESTS PASSED

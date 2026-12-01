@@ -1,0 +1,18 @@
+342451157: 96073-byte archive file to a 410663-byte blob: identical to the .chk
+342451158: 29944-byte archive file to a 84804-byte blob: identical to the .chk
+342451159: 56737-byte archive file to a 136407-byte blob: identical to the .chk
+342451160: 474481-byte archive file to a 7597178-byte blob: identical to the .chk
+342451161: 111104-byte archive file to a 93213-byte blob: identical to the .chk
+5 of 5 converted blobs are identical to zui's
+cut short by 7 bytes: malformed protobuf
+a field of wire type 7 first: malformed protobuf
+a summary sent as a varint: field 3 is not length-delimited
+an empty message: summary or contents missing
+a varint whose tenth byte is 0x7f after the checkpoint's fields: malformed protobuf
+a varint whose tenth byte is 0x01 after the checkpoint's fields: accepted
+field 0 inside a group after the checkpoint's fields: malformed protobuf
+a group holding field 1 after the checkpoint's fields: accepted
+digest as a varint after the checkpoint's fields: digest is not a string
+digest of bytes that are not UTF-8 after the checkpoint's fields: digest is not a string
+digest "abc" after the checkpoint's fields: accepted
+160 with 20000 more copies of a 249-byte object (12734969 bytes): converted, the same blob: true

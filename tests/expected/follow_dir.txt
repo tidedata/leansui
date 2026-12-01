@@ -1,0 +1,107 @@
+$ leansui follow --dir tests/fixtures --from 342451157 --authenticator-state tests/fixtures/usersig/authstate-342086723.obj
+bundle walk: 1305 certificates verified (entries 0 to 1303) in … ms by 4 walkers
+accepted 342451157 epoch 1303 35 txs digest 5XnoEv238dbpK8PCcEThM4FALUJ6YY1S4R7cWrShFz5V
+accepted 342451158 epoch 1303 17 txs digest BfyBpQ443ZcBsMpKq8UHoPAjFRyyCs3bSKHR36UkFoSt
+accepted 342451159 epoch 1303 26 txs digest 7zRuXVRJZjQxLmAML49VDfVZJwF6B9Hdjv4zEukvnYrQ
+accepted 342451160 epoch 1303 30 txs digest BJxyYhD7Pn6HFoZMDqhGhfB7HoUY6GxWzWRrCiuQK15F
+epoch 1303 ended at checkpoint 342451160: committee 1304 installed (125 members)
+accepted 342451161 epoch 1304 15 txs digest 9GfcvTvT2v9k3LabNPcLykciugFBvdnarbiPfrXnjmQt
+accepted 5 checkpoints (342451157 to 342451161), 123 transactions, epochs 1303 to 1304, refused 0, user signatures 82 checked (ed25519 79, secp256k1 2, zklogin 1), 0 refusals for a user signature; tip lag -; last digest 9GfcvTvT2v9k3LabNPcLykciugFBvdnarbiPfrXnjmQt
+leansui: starting at checkpoint 342451157, epoch 1303, committee of 125 (genesis anchor)
+leansui: checkpoint 342451162 is in none of the directories: done
+exit 0
+$ leansui follow --dir tests/fixtures --from 342451157 --trust-checkpoint 342086715:39c146bf562aa6cccc8f6826f0477f6e764bf785f899121cdc607d9ba8176d99 --fetch-tiles 2 --verify-tiles 3 --window 2 --authenticator-state tests/fixtures/usersig/authstate-342086723.obj
+bundle walk: 1 certificates verified (entries 1303 to 1303) in … ms by 3 walkers
+accepted 342451157 epoch 1303 35 txs digest 5XnoEv238dbpK8PCcEThM4FALUJ6YY1S4R7cWrShFz5V
+accepted 342451158 epoch 1303 17 txs digest BfyBpQ443ZcBsMpKq8UHoPAjFRyyCs3bSKHR36UkFoSt
+accepted 342451159 epoch 1303 26 txs digest 7zRuXVRJZjQxLmAML49VDfVZJwF6B9Hdjv4zEukvnYrQ
+accepted 342451160 epoch 1303 30 txs digest BJxyYhD7Pn6HFoZMDqhGhfB7HoUY6GxWzWRrCiuQK15F
+epoch 1303 ended at checkpoint 342451160: committee 1304 installed (125 members)
+accepted 342451161 epoch 1304 15 txs digest 9GfcvTvT2v9k3LabNPcLykciugFBvdnarbiPfrXnjmQt
+accepted 5 checkpoints (342451157 to 342451161), 123 transactions, epochs 1303 to 1304, refused 0, user signatures 82 checked (ed25519 79, secp256k1 2, zklogin 1), 0 refusals for a user signature; tip lag -; last digest 9GfcvTvT2v9k3LabNPcLykciugFBvdnarbiPfrXnjmQt
+leansui: starting at checkpoint 342451157, epoch 1303, committee of 125 (trusted end of epoch 1302)
+leansui: checkpoint 342451162 is in none of the directories: done
+exit 0
+$ leansui follow --dir tests/fixtures --from 9769
+bundle walk: 2 certificates verified (entries 0 to 0) in … ms by 4 walkers
+accepted 9769 epoch 0 2 txs digest 6ekm4MjL6dvkxCEwionkCLD9rXwMLK9ezBj8mZAXf17Y
+epoch 0 ended at checkpoint 9769: committee 1 installed (100 members)
+accepted 9770 epoch 1 1 txs digest 3PZ85iXGTT9BjRQLNaotmyt2bZxhR4wSn4kwHWzmgH7L
+accepted 2 checkpoints (9769 to 9770), 3 transactions, epochs 0 to 1, refused 0, user signatures 0 checked (none yet), 0 refusals for a user signature; tip lag -; last digest 3PZ85iXGTT9BjRQLNaotmyt2bZxhR4wSn4kwHWzmgH7L
+leansui: starting at checkpoint 9769, epoch 0, committee of 100 (genesis anchor)
+leansui: checkpoint 9771 is in none of the directories: done
+exit 0
+$ leansui follow --dir tests/fixtures/chk --from 0 --to 0
+bundle walk: 2 certificates verified (entries 0 to 0) in … ms by 4 walkers
+accepted 0 epoch 0 1 txs digest 4btiuiMPvEENsttpZC7CZ53DruC3MAgfznDbASZ7DR6S
+accepted 1 checkpoints (0 to 0), 1 transactions, epochs 0 to 0, refused 0, user signatures 0 checked (none yet), 0 refusals for a user signature; tip lag -; last digest 4btiuiMPvEENsttpZC7CZ53DruC3MAgfznDbASZ7DR6S
+leansui: starting at checkpoint 0, epoch 0, committee of 100 (genesis anchor)
+leansui: reached checkpoint 0
+exit 0
+$ leansui follow --dir TMP/bad --dir TMP/good --from 342451157 --to 342451159 --trust-checkpoint 342086715:39c146bf562aa6cccc8f6826f0477f6e764bf785f899121cdc607d9ba8176d99 --save TMP/saved --authenticator-state tests/fixtures/usersig/authstate-342086723.obj
+bundle walk: 1 certificates verified (entries 1303 to 1303) in … ms by 4 walkers
+accepted 342451157 epoch 1303 35 txs digest 5XnoEv238dbpK8PCcEThM4FALUJ6YY1S4R7cWrShFz5V
+refused 342451158: convert zstd: the stream ends early (refusal 1 of 8)
+accepted 342451158 epoch 1303 17 txs digest BfyBpQ443ZcBsMpKq8UHoPAjFRyyCs3bSKHR36UkFoSt
+accepted 342451159 epoch 1303 26 txs digest 7zRuXVRJZjQxLmAML49VDfVZJwF6B9Hdjv4zEukvnYrQ
+accepted 3 checkpoints (342451157 to 342451159), 78 transactions, epochs 1303 to 1303, refused 1, user signatures 47 checked (ed25519 45, secp256k1 1, zklogin 1), 0 refusals for a user signature; tip lag -; last digest 7zRuXVRJZjQxLmAML49VDfVZJwF6B9Hdjv4zEukvnYrQ
+leansui: starting at checkpoint 342451157, epoch 1303, committee of 125 (trusted end of epoch 1302)
+leansui: reached checkpoint 342451159
+exit 0
+saved 342451157.binpb.zst: identical
+saved 342451158.binpb.zst: identical
+saved 342451159.binpb.zst: identical
+$ leansui follow --dir TMP/bad --from 342451157 --to 342451159 --trust-checkpoint 342086715:39c146bf562aa6cccc8f6826f0477f6e764bf785f899121cdc607d9ba8176d99 --authenticator-state tests/fixtures/usersig/authstate-342086723.obj
+bundle walk: 1 certificates verified (entries 1303 to 1303) in … ms by 4 walkers
+accepted 342451157 epoch 1303 35 txs digest 5XnoEv238dbpK8PCcEThM4FALUJ6YY1S4R7cWrShFz5V
+refused 342451158: convert zstd: the stream ends early (refusal 1 of 8)
+refused 342451158: convert zstd: the stream ends early (refusal 2 of 8)
+refused 342451158: convert zstd: the stream ends early (refusal 3 of 8)
+refused 342451158: convert zstd: the stream ends early (refusal 4 of 8)
+refused 342451158: convert zstd: the stream ends early (refusal 5 of 8)
+refused 342451158: convert zstd: the stream ends early (refusal 6 of 8)
+refused 342451158: convert zstd: the stream ends early (refusal 7 of 8)
+refused 342451158: convert zstd: the stream ends early (refusal 8 of 8)
+accepted 1 checkpoints (342451157 to 342451157), 35 transactions, epochs 1303 to 1303, refused 8, user signatures 37 checked (ed25519 36, zklogin 1), 0 refusals for a user signature; tip lag -; last digest 5XnoEv238dbpK8PCcEThM4FALUJ6YY1S4R7cWrShFz5V
+leansui: starting at checkpoint 342451157, epoch 1303, committee of 125 (trusted end of epoch 1302)
+leansui: checkpoint 342451158 was refused 8 times: the sources do not serve a checkpoint that verifies
+exit 1
+$ leansui follow --dir TMP/nextepoch --dir TMP/good1 --from 342451157 --to 342451160 --trust-checkpoint 342086715:39c146bf562aa6cccc8f6826f0477f6e764bf785f899121cdc607d9ba8176d99 --authenticator-state tests/fixtures/usersig/authstate-342086723.obj --duration 30
+bundle walk: 1 certificates verified (entries 1303 to 1303) in … ms by 4 walkers
+accepted 342451157 epoch 1303 35 txs digest 5XnoEv238dbpK8PCcEThM4FALUJ6YY1S4R7cWrShFz5V
+refused 342451158: no_committee epoch 1304 (refusal 1 of 8)
+accepted 342451158 epoch 1303 17 txs digest BfyBpQ443ZcBsMpKq8UHoPAjFRyyCs3bSKHR36UkFoSt
+accepted 342451159 epoch 1303 26 txs digest 7zRuXVRJZjQxLmAML49VDfVZJwF6B9Hdjv4zEukvnYrQ
+accepted 342451160 epoch 1303 30 txs digest BJxyYhD7Pn6HFoZMDqhGhfB7HoUY6GxWzWRrCiuQK15F
+epoch 1303 ended at checkpoint 342451160: committee 1304 installed (125 members)
+accepted 4 checkpoints (342451157 to 342451160), 108 transactions, epochs 1303 to 1303, refused 1, user signatures 70 checked (ed25519 67, secp256k1 2, zklogin 1), 0 refusals for a user signature; tip lag -; last digest BJxyYhD7Pn6HFoZMDqhGhfB7HoUY6GxWzWRrCiuQK15F
+leansui: starting at checkpoint 342451157, epoch 1303, committee of 125 (trusted end of epoch 1302)
+leansui: reached checkpoint 342451160
+exit 0
+$ leansui follow --dir TMP/nextepoch --from 342451157 --to 342451160 --trust-checkpoint 342086715:39c146bf562aa6cccc8f6826f0477f6e764bf785f899121cdc607d9ba8176d99 --authenticator-state tests/fixtures/usersig/authstate-342086723.obj --duration 30
+bundle walk: 1 certificates verified (entries 1303 to 1303) in … ms by 4 walkers
+accepted 342451157 epoch 1303 35 txs digest 5XnoEv238dbpK8PCcEThM4FALUJ6YY1S4R7cWrShFz5V
+refused 342451158: no_committee epoch 1304 (refusal 1 of 8)
+refused 342451158: no_committee epoch 1304 (refusal 2 of 8)
+refused 342451158: no_committee epoch 1304 (refusal 3 of 8)
+refused 342451158: no_committee epoch 1304 (refusal 4 of 8)
+refused 342451158: no_committee epoch 1304 (refusal 5 of 8)
+refused 342451158: no_committee epoch 1304 (refusal 6 of 8)
+refused 342451158: no_committee epoch 1304 (refusal 7 of 8)
+refused 342451158: no_committee epoch 1304 (refusal 8 of 8)
+accepted 1 checkpoints (342451157 to 342451157), 35 transactions, epochs 1303 to 1303, refused 8, user signatures 60 checked (ed25519 58, secp256k1 1, zklogin 1), 0 refusals for a user signature; tip lag -; last digest 5XnoEv238dbpK8PCcEThM4FALUJ6YY1S4R7cWrShFz5V
+leansui: starting at checkpoint 342451157, epoch 1303, committee of 125 (trusted end of epoch 1302)
+leansui: checkpoint 342451158 was refused 8 times: the sources do not serve a checkpoint that verifies
+exit 1
+$ leansui follow --dir tests/fixtures --from 342451157 --trust-checkpoint 342086715:zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz --authenticator-state tests/fixtures/usersig/authstate-342086723.obj
+leansui: --trust-checkpoint expects SEQ:DIGEST (digest in hex or base58), got '342086715:zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz'
+exit 1
+$ leansui follow --dir tests/fixtures --from 342451159 --to 342451157 --trust-checkpoint 342086715:39c146bf562aa6cccc8f6826f0477f6e764bf785f899121cdc607d9ba8176d99 --authenticator-state tests/fixtures/usersig/authstate-342086723.obj --duration 10
+leansui: --to 342451157 is before the first checkpoint, 342451159
+exit 1
+$ leansui follow --dir TMP/longrange --from 350000000 --to 350000000
+leansui: checkpoint 350000000 is past the end of epoch 1323 (349585156), so it cannot belong to epoch 1
+exit 1
+$ leansui follow --source https://no-such-host.invalid --from tip
+leansui: cannot reach the sources: no answer for checkpoint 349585157 in 60 s
+exit 1

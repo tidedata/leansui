@@ -1,0 +1,88 @@
+trusted checkpoint 342086715 (end of epoch 1302): committee 1303
+-- tests/fixtures/binpb, window 3, completions in reverse
+342451157 epoch 1303 35 txs digest 4351f4803a2e8030… ok
+342451158 epoch 1303 17 txs digest 9e907864f2319eb9… ok
+342451159 epoch 1303 26 txs digest 67dc6377a5cac194… ok
+342451161 is of epoch 1304: parked until its committee arrives
+342451160 epoch 1303 30 txs digest 992f08b9a2dfe110… ok; end of epoch 1303: committee 1304 installed (125 members)
+342451161 verified now that committee 1304 is here
+342451161 epoch 1304 15 txs digest 7ae0dfe42bfccb46… ok
+accepted 5 checkpoints, 123 transactions; now at epoch 1304, next 342451162
+-- tests/fixtures/chk, window 1
+342451157 epoch 1303 35 txs digest 4351f4803a2e8030… ok
+342451158 epoch 1303 17 txs digest 9e907864f2319eb9… ok
+342451159 epoch 1303 26 txs digest 67dc6377a5cac194… ok
+342451160 epoch 1303 30 txs digest 992f08b9a2dfe110… ok; end of epoch 1303: committee 1304 installed (125 members)
+342451161 epoch 1304 15 txs digest 7ae0dfe42bfccb46… ok
+same last digest as from the protos: true
+-- refusals
+158 asked, 159's file given: wrong_checkpoint (holds checkpoint 342451159)
+158 cut short: convert (zstd: the stream ends early)
+158 with a signature bit flipped: decode
+158 with a bit flipped in transaction 3: digest_mismatch (transaction 3)
+161 with only committee 1303 held: no_committee (epoch 1304)
+157 then 159: ok, then chain_break
+157, 158, then 158 again: ok, then chain_break
+157 as the first checkpoint of epoch 1304: epoch_mismatch
+scheduler: 158 digest_mismatch, refusal 1; fetched again after 100 ms: wanted 342451159 at 1000 ms, 342451158 at 1100 ms
+parked 161 after a 160 that does not end epoch 1303: kind 2 (refused 2), no_committee, refusal 1
+parked 161 after the end of epoch 1303: kind 0 (nothing 0), still to commit 342451161
+then the tile's result under committee 1304: kind 1 (accepted 1), ok, next 342451162
+-- user signatures (epoch 1303, protocol 140)
+157 with the JWK set (63 keys): ok, 24 signatures (zkLogin 0), JWK generation 1, changed false
+159 with the JWK set: ok, 13 signatures (zkLogin 1)
+159 with no JWK set: user_signature (transaction 9: Unsupported)
+157 with epoch 1302's JWK set: ok, JWK generation 0
+158 with a bit flipped in a user signature: digest_mismatch (signatures of transaction 1: not the ones the contents certify)
+158's envelopes carry the contents' signatures: true; flipped: from transaction 1
+158 with no protocol version for epoch 1303: user_signature (transaction 0: no protocol version known for epoch 1303)
+commit under generation 2 of a failure made under 1: kind 4 (reverify 4), refusals 0, wanted 342451158
+the same under generation 1: kind 2 (refused 2), user_signature
+a changed envelope signature made under generation 1, committed under 2: kind 2 (refused 2), digest_mismatch
+a pass made under generation 1, committed under 2: kind 1 (accepted 1)
+JWK message: 54082 bytes; back: has true, epoch 1304, generation 7, 63 keys, same true
+protocol versions kept: 4 (epoch 1303 none, 1307 143)
+-- no JWK set at the start of an epoch (mainnet epoch 1323; its end of epoch 1322 wrote none)
+349229179 (an AuthenticatorStateUpdate) with no set: 0 failed, changed true, a set held after it true, 63 keys
+349229212 with no set: 1 failed (transaction 24: Unsupported)
+349229212 with the set 349229179 wrote: 0 failed, 24 signatures (zkLogin 1)
+349229179 verified under committee 1323 with no set: ok, changed true, has true (through the result record)
+349229212 the same: user_signature (transaction 24: Unsupported), has false
+-- address aliases (mainnet checkpoint 349802530, transaction 100)
+opened: ok; contents pin version 1098242380 for signer 3047b5258a4ba6d7a6bea9ada69cb336ecfb24fe1c3cea83094396665eba0de5, signed by 3fab198a6872dbb21512728c9b4ec1be7ced3c3f96627a115900f131bcea9872, alias object d27d180c2217dc1a7fc2bd1dda63a5c35f11179ad0cb4da3c6e2241f62123b44
+version not held: 0 failed, 1 signer checked without its alias list
+held, listing the address that signed: 0 failed, 0 without its list
+held, listing only the signer itself: 1 failed (transaction 100: SignerSignatureAbsent)
+another version held: 0 failed, 1 without its list
+-- the window
+base 100, window 8, tip 103 (ahead starts at the whole window): handed out 100 101 102 103 104 105 106 107, in flight 8
+101 failed (a second report for it is ignored: it is no longer being fetched): retry after 100 ms
+105 not there yet, 101 failed twice: wanted at 50 ms none, at 150 ms 105, at 250 ms 101
+104 arrived after a miss above the tip: tip 104, ahead 2, limit 107
+106 arrived, at the edge (a burst): tip 106, ahead 4, limit 108
+hedge (500 with tile 2 since 1000 ms, after 1500 ms): at 2000 ms none, at 2500 ms 500 from tile 2, once marked none; another tile than 2 of loads 0 0 0: 0, of 0: 1
+backoff: 100 200 400 3200 5000 5000 ms
+-- the result record
+160 encoded in 13659 bytes (13339 of them its summary), decoded unchanged: true
+160: 474481 bytes compressed, 7597178 as a blob, timestamp 1794009944668, 6497602114 transactions since genesis
+-- the tip search (checkpoints 5000 to 123456 exist)
+guess 100000: tip 123456 after 30 probes
+guess 123456: tip 123456 after 2 probes
+guess 123457: tip 123456 after 2 probes
+guess 200000: tip 123456 after 34 probes
+guess 900000: not found after 21 probes
+guess 5000: tip 123456 after 34 probes
+guess 4000: not found after 13 probes
+-- messages between the tiles
+notice decoded unchanged: true
+request: 16 bytes, seq 342451158, attempt 5
+data tag: seq 349820729, flags 3
+pick a fetch tile: loads 2 0 1 -> 1; 3 3 2 -> 2; 3 3 3 -> 3 (none)
+-- the supervisor against a scripted source
+t=4795 ms: 1137 refused (digest_mismatch), refusal 1
+t=4960 ms: 1137 refused (digest_mismatch), refusal 2
+t=11765 ms: 1250 refused (chain_break), refusal 1
+accepted 300 of 300, in order: true; last 1299, linked to the scripted chain: true; epochs ended 3, now at epoch 13
+requests 390: 303 fetched, 76 not there yet (polled), 11 network errors
+results out of order 182; at most 16 in flight, 31 waiting for an earlier one
+finished at 14590 ms; the last checkpoint was published at 14340 ms

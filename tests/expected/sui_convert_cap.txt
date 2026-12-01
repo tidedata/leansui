@@ -1,0 +1,4 @@
+the bound: 1073741824 bytes
+an object of 1000 bytes created 10 times (2043-byte proto): a 11799-byte blob
+the same with blobs of at most 10000 bytes: the blob would be over 10000 bytes
+an object of 600000 bytes created 2000 times (738363-byte proto): the blob would be over 1073741824 bytes

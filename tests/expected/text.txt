@@ -1,0 +1,9 @@
+"plain"
+"quote \" backslash \\ tab \u0009 newline \u000a unicode λ"
+""
+true 8
+0 0 1 0
+166 HTTP/1.1 200 OK
+"HTTP/1.1 200 OK\u000d\u000aContent-Type: text/plain\u000d\u000aContent-Length: 5\u000d\u000aCache-Control: public, max-age=5, s-maxage=5\u000d\u000aAccess-Control-Allow-Origin: *\u000d\u000aConnection: close\u000d\u000a\u000d\u000ahello"
+5x3 7x2 9x1 11x1 
+braces: { and } survive, 2

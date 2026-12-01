@@ -1,0 +1,15 @@
+version=616e656d6f000100 ok=true
+bad_version ok=false
+req state=1 route=/sui.StateSync/GetCheckpointSummary hdrs=2 body=payload
+req strict prefixes incomplete=true
+resp state=1 status=200 body=ok
+bad_status state=2 err=invalid status
+summary_latest=ff060000734e6150705901050000d28f254900
+summary_seq0=ff060000734e61507059010d0000c1970708020000000000000000
+summary_seq1=ff060000734e61507059010d000069294d42020100000000000000
+unit=
+option none=1 some=2:deadbeef bad=0
+avail sum=aabbccdd lowest=5
+disc err='' peers=0 own_ts=1700000000000 own_sig=true addr=/ip4/94.130.239.8/udp/8084
+disc tampered_sig=false
+multiaddr ip4=true dns=true ip6=true tcp=false noslash=false

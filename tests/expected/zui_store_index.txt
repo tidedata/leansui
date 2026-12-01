@@ -1,0 +1,6 @@
+store_chunk: ok (raw=2092B snappy=1129B zstd=2105B pruned=3 wm=70)
+lsm_index: ok (l1_entries=14 sst=1840B wm=4)
+history_index: ok (sealed=3 alice_txs=9 ev_total=9)
+snapshot_write: ok (objs=24 parts=6 ecmh=6d04c96ad97ae46d)
+store_dst: ok (cycles=180 commits=87 corrupted=0 torn=93)
+ALL ZUI STORE/INDEX/SNAPSHOT/DST TESTS PASSED

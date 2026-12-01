@@ -1,0 +1,66 @@
+GET /342451157.binpb.zst HTTP/1.1
+Host: checkpoints.mainnet.sui.io
+User-Agent: lean-sui-client
+Accept: */*
+Accept-Encoding: identity
+Connection: keep-alive
+
+
+content-length: 200 used 120 keep true body [hello]
+content-length, short: need more
+content-length, short at eof: malformed: connection closed inside the body
+content-length prefixes: 120 of 120 prefixes incomplete; whole: 200 used 120 keep true body [hello]
+first of two: 200 used 120 keep true body [hello]
+second of two: 404 used 73 keep false body [Not Found]
+chunked: 200 used 110 keep true body [hello, world....]
+chunked prefixes: 110 of 110 prefixes incomplete; whole: 200 used 110 keep true body [hello, world....]
+chunked, no trailers: 200 used 60 keep true body [abc]
+chunked, bad size: malformed: bad chunk size
+chunked, missing CRLF: malformed: chunk not followed by CRLF
+chunked, cut at eof: malformed: connection closed inside a chunked body
+close-delimited: need more
+close-delimited at eof: 200 used 58 keep false body [until the end]
+http/1.0 keep-alive: 200 used 64 keep true body [hi]
+connection close: 200 used 59 keep false body [hi]
+100 continue first: 200 used 65 keep true body [hi]
+204: 204 used 27 keep true body []
+304: 304 used 49 keep true body []
+head: 200 used 39 keep true body []
+headers incomplete: need more
+headers incomplete at eof: malformed: connection closed before the response
+bad status line: malformed: bad status line
+bad status code: malformed: bad status code
+status without reason: 200 used 35 keep true body []
+conflicting lengths: malformed: bad Content-Length or Transfer-Encoding
+repeated equal lengths: 200 used 59 keep true body [hi]
+bad length: malformed: bad Content-Length or Transfer-Encoding
+huge length: malformed: bad Content-Length or Transfer-Encoding
+unknown transfer coding: malformed: bad Content-Length or Transfer-Encoding
+header content-type: [application/octet-stream]
+header CACHE-CONTROL: [public, max-age=3600]
+header absent: []
+header prefix only: []
+declared length beyond the default cap: malformed: response body larger than 1073741824 bytes
+declared length at the default cap: need more
+declared length past the default cap: malformed: response body larger than 1073741824 bytes
+chunk beyond the default cap: malformed: response body larger than 1073741824 bytes
+length at cap 5: 200 used 120 keep true body [hello]
+length over cap 4: malformed: response body larger than 4 bytes
+chunks at cap 16: 200 used 110 keep true body [hello, world....]
+chunks over cap 15: malformed: response body larger than 15 bytes
+close-delimited at cap 13: 200 used 32 keep false body [until the end]
+close-delimited over cap 12: malformed: response body larger than 12 bytes
+chunk size line too long: malformed: chunk size line too long
+chunk size line at the limit: need more
+trailers too long: malformed: trailers too long
+header block too long: malformed: header block too long
+300000 one-byte chunks, unfinished, cap 400000: malformed: response larger than 1448576 bytes before its end
+300000 one-byte chunks, unfinished, cap 900000: need more
+chunked, 7 bytes at a time: 200 used 110 body 16 bytes; agrees with a fresh parse true; last chunk walk resumed at 89
+chunked, 1 byte at a time: 200 used 110 body 16 bytes; agrees with a fresh parse true; last chunk walk resumed at 89
+content-length, 3 at a time: 200 used 120 body 5 bytes; agrees with a fresh parse true; last chunk walk resumed at 0
+100 continue, 5 at a time: 200 used 65 body 2 bytes; agrees with a fresh parse true; last chunk walk resumed at 0
+two interims, 1 at a time: 200 used 96 body 2 bytes; agrees with a fresh parse true; last chunk walk resumed at 0
+1000 one-byte chunks, 64 at a time: 200 used 6052 body 1000 bytes; agrees with a fresh parse true; last chunk walk resumed at 6011
+1000 one-byte chunks over cap 999, 64 at a time: malformed: response body larger than 999 bytes; agrees with a fresh parse true; last chunk walk resumed at 6011
+1000 one-byte chunks, unfinished, 64 at a time: none; agrees with a fresh parse true; last chunk walk resumed at 6047

@@ -1,0 +1,14 @@
+verify 1: 0
+verify 2: 0
+verify 2 tampered: 4
+verify short sig: 2
+batch valid: 0
+batch one bad: 4
+batch empty: 5
+batch fewer msgs: 5
+batch fewer sigs: 5
+batch fewer pks: 5
+batch more msgs: 5
+batch no sigs: 5
+batch no pks: 5
+batch bad item, fewer msgs: 5

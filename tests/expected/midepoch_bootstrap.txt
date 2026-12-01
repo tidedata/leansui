@@ -1,0 +1,49 @@
+-- dynamic field & derived object ID derivation
+0x7 inner field v1: 0xcfecb053c69314e75f36561910f3535dd466b6e2e3593708f370e80424617ae7
+0x7 inner field v1 matches mainnet: true
+0x7 inner versions distinct: true
+0xa AddressAliases(0x3047..): 0xd27d180c2217dc1a7fc2bd1dda63a5c35f11179ad0cb4da3c6e2241f62123b44
+0xa AddressAliases matches mainnet & Follow.aliasObjectId: true
+0xa address-keyed dynamic field differs from DerivedObjectKey: true
+-- strict BCS parsing & malformed input rejection
+AuthenticatorState root valid: true
+AuthenticatorState root wrong len (39/41) refused: true
+AuthenticatorState root wrong id (0x8/0xa) refused: true
+AddressAliasState root valid: true
+AddressAliasState root wrong id/len refused: true
+AuthenticatorStateInnerV1 synthetic valid: true
+AuthenticatorStateInnerV1 trailing byte refused: true
+AuthenticatorStateInnerV1 truncated refused: true
+AuthenticatorStateInnerV1 wrong fieldId refused: true
+AuthenticatorStateInnerV1 fieldName mismatch refused: true
+AuthenticatorStateInnerV1 innerVersion mismatch refused: true
+AuthenticatorStateInnerV1 non-canonical ULEB refused: true
+AuthenticatorStateInnerV1 invalid UTF-8 refused: true
+AuthenticatorStateInnerV1 historical fixture (342086723): 63 active JWKs
+AddressAliases VecSet<address> valid (0/1/2): true
+AddressAliases duplicate rejected: true
+AddressAliases trailing/truncated rejected: true
+AddressAliases wrong UID/non-canonical ULEB rejected: true
+mergeJwks insert-only: size=2 k1_kept=true k2_added=true
+MissingAlias dedup & roundtrip: len=1 match=true
+-- real mainnet cryptographic proofs (genesis-anchored BLS12-381)
+committee 1327 via BLS handoffs: epoch=1327 members=123 certSeq=350653664
+mainnet 0x7 AuthenticatorState: OK rootVer=1 innerId=0xcfecb053c69314e75f36561910f3535dd466b6e2e3593708f370e80424617ae7 ckpt=350653666 ep=1327 jwks=61
+mainnet 0xa AddressAliasState: OK stateVer=0 objVer=1098242378 ckpt=349112957 ep=1322
+mainnet AddressAliases(0x3047..): OK id=0xd27d180c2217dc1a7fc2bd1dda63a5c35f11179ad0cb4da3c6e2241f62123b44 ver=1098242380 ckpt=349765570 ep=1324 count=1 first=0x3fab198a6872dbb21512728c9b4ec1be7ced3c3f96627a115900f131bcea9872
+ckpt 349802530 before resolve: verdict=ok aliasMissing=1 tracked=1 trackedVer=1098242380
+ckpt 349802530 after verified alias: verdict=ok userSigs=111 aliasMissing=0
+ckpt 349229212 zkLogin with verified 0x7 JWKs: verdict=ok userSigs=24 zkLogin=1
+-- tamper rejection
+neg tampered 0x7 root payload: ERR VerifyError(ObjectDigestMismatch)
+neg tampered 0x7 inner JWK: ERR VerifyError(ObjectDigestMismatch)
+neg tampered 0x7 effects: ERR VerifyError(EffectsDigestMismatch)
+neg wrong committee epoch 0x7: ERR VerifyError(EpochMismatch)
+neg swapped 0xa into 0x7: ERR VerifyError(ObjectIdMismatch)
+neg tampered 0xa root payload: ERR VerifyError(ObjectDigestMismatch)
+neg swapped 0x7 into 0xa: ERR VerifyError(ObjectIdMismatch)
+neg tampered AddressAliases payload: ERR VerifyError(ObjectDigestMismatch)
+neg wrong AddressAliases version: ERR VerifyError(VersionMismatch)
+neg wrong AddressAliases signer: ERR VerifyError(ObjectIdMismatch)
+neg wrong committee epoch AddressAliases: ERR VerifyError(EpochMismatch)
+neg tampered AddressAliases checkpoint: ERR VerifyError(BadCertificate)

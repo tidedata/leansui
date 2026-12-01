@@ -1,0 +1,15 @@
+vec inline srl64(64): true
+vec inline sll64(67): true
+vec inline aliased quarter32: true
+post-eoe link same epoch: false, accept: chain_break, head epoch: 6
+post-eoe link next epoch: true, accept: ok, head epoch: 6
+tip search always-hit terminates: true, found: false, probes <= 205: true
+bundle huge entry count refused: true
+duplicate output object refused: true false; exact match: false false
+bad zkLogin classifySig: true
+bad passkey classifySig: true
+zstd fse zero-repeat refused: true
+convert empty contents span refused: true
+hashAscii truncated utf8 refused: true
+poseidonMerkle short input refused: true
+tls coalesced KeyUpdate refused: true

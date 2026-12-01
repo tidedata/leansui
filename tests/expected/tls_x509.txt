@@ -1,0 +1,66 @@
+PASS sha384-empty
+PASS sha384-abc
+PASS sha384-msg-hw-eq-portable
+PASS rsa2048-pkcs1-sha256
+PASS rsa2048-pkcs1-sha384
+PASS rsa2048-pkcs1-sha512
+PASS rsa2048-pkcs1-tampered-sig
+PASS rsa2048-pkcs1-wrong-hash
+PASS rsa2048-pss-sha256
+PASS rsa2048-pss-sha384
+PASS rsa2048-pss-sha512
+PASS rsa2048-pss-tampered-sig
+PASS rsa2048-pss-wrong-saltlen
+PASS rsa4096-pkcs1-sha384
+PASS rsa4096-pss-sha512
+PASS rsa4096-pss-tampered
+PASS rsa-modpow-reject-even
+PASS p384-uncomp-sha384
+PASS p384-comp-sha384
+PASS p384-uncomp-sha256
+PASS p384-tampered-msg
+PASS p384-trailing-byte
+PASS p256-uncomp-sha256
+PASS p256-comp-sha256
+PASS p256-tampered
+PASS dns-exact
+PASS dns-wildcard-ok
+PASS dns-wildcard-case
+PASS dns-wildcard-no-apex
+PASS dns-wildcard-no-multilabel
+PASS dns-wildcard-no-tld
+PASS dns-wildcard-no-partial
+PASS dns-wildcard-no-mid
+PASS dns-wildcard-no-punycode
+PASS ipv4-parse
+PASS ipv6-parse
+PASS x509-valid-exact-san
+PASS x509-valid-wildcard-san
+PASS x509-valid-ipv4-san
+PASS x509-valid-ipv6-san
+PASS x509-valid-rsapss-cert
+PASS x509-valid-ed25519-chain
+PASS x509-cn-ignored-when-san-present
+PASS x509-cn-fallback-when-no-san
+x509-expired-leaf: certificate has expired
+x509-not-yet-valid: certificate is not yet valid
+x509-expired-interm: CA certificate has expired
+x509-wrong-host: hostname mismatch: certificate does not match wrong.other.test
+x509-non-ca-interm: intermediate certificate is not a CA (basicConstraints cA=false)
+x509-missing-keycertsign: CA certificate lacks keyCertSign keyUsage
+x509-pathlen-exceeded: CA pathLenConstraint exceeded
+x509-tampered-leaf-sig: certificate signature verification failed
+x509-tampered-interm-sig: certificate signature verification failed
+x509-self-signed-untrusted: self-signed certificate is not in trust store
+x509-untrusted-root: untrusted certificate: issuer not found in trust store
+x509-unknown-critical-ext: leaf certificate has unknown critical extension
+PASS embedded-roots-loaded
+tls13-rfc8448-verified: state=6 err=
+tls13-rfc8448-expired: state=8 err=X.509: certificate has expired
+tls13-rfc8448-wronghost: state=8 err=X.509: hostname mismatch: certificate does not match wrong.host
+tls13-rfc8448-untrusted: state=8 err=X.509: self-signed certificate is not in trust store
+tls13-ed25519-valid: state=6 err=
+tls13-ed25519-tampered-cv: state=8 err=CertificateVerify signature verification failed (scheme 2055)
+tls13-ed25519-wrong-scheme: state=8 err=CertificateVerify signature verification failed (scheme 1027)
+tls13-ed25519-untrusted: state=8 err=X.509: untrusted certificate: issuer not found in trust store
+PASS tls13-start-default-verifies

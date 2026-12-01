@@ -1,0 +1,2 @@
+the report names this architecture's features: true
+and says which vector paths are taken: true

@@ -1,0 +1,36 @@
+name: Formal Verification (Lean 4 Kernel Proof Audit)
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  lean-kernel-verify:
+    name: Lean 4.36.0 Kernel Proofs & Axiom Audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install elan & pinned Lean toolchain
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/lean" --version
+
+      - name: Cache .lake/build
+        uses: actions/cache@v4
+        with:
+          path: .lake/build
+          key: lake-v4.36.0-${{ hashFiles('lean-toolchain', 'lakefile.toml', 'rt/**/*.lean', 'lib/**/*.lean', 'client/**/*.lean') }}
+          restore-keys: |
+            lake-v4.36.0-
+
+      - name: Run full Lean 4 kernel build, axiom audit (trustLevel=0) & 100% module coverage gate
+        run: |
+          python3 tools/verify_proofs.py

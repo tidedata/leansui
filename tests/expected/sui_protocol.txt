@@ -1,0 +1,92 @@
+version range:
+  v0=none v1=some v144=some v145=none
+mainnet milestones:
+  v1: bin=[1..6] noExt=false depG=false tpMax=65536 tbl=(65535,65535,65535) gm=1 sgp=1 maxGas=10000000000 execV=none
+  v3: bin=[1..6] noExt=false depG=false tpMax=65536 tbl=(65535,65535,65535) gm=2 sgp=76 maxGas=50000000000 execV=none
+  v9: bin=[1..6] noExt=true depG=false tpMax=65536 tbl=(65535,65535,65535) gm=5 sgp=76 maxGas=50000000000 execV=none
+  v14: bin=[1..6] noExt=true depG=false tpMax=65536 tbl=(65535,65535,65535) gm=6 sgp=76 maxGas=50000000000 execV=none
+  v18: bin=[1..6] noExt=true depG=false tpMax=65536 tbl=(65535,65535,65535) gm=6 sgp=76 maxGas=50000000000 execV=1
+  v25: bin=[1..6] noExt=true depG=false tpMax=65536 tbl=(65535,65535,65535) gm=6 sgp=76 maxGas=50000000000 execV=1
+  v38: bin=[1..6] noExt=true depG=false tpMax=65536 tbl=(100,65535,65535) gm=8 sgp=76 maxGas=50000000000 execV=3
+  v45: bin=[6..6] noExt=true depG=false tpMax=65536 tbl=(100,65535,65535) gm=8 sgp=76 maxGas=50000000000 execV=3
+  v55: bin=[6..7] noExt=true depG=false tpMax=65536 tbl=(100,65535,65535) gm=8 sgp=76 maxGas=50000000000 execV=3
+  v70: bin=[6..7] noExt=true depG=false tpMax=65536 tbl=(100,65535,65535) gm=9 sgp=76 maxGas=50000000000 execV=3
+  v72: bin=[6..7] noExt=true depG=false tpMax=65536 tbl=(100,65535,65535) gm=9 sgp=76 maxGas=50000000000000 execV=3
+  v102: bin=[6..7] noExt=true depG=true tpMax=65536 tbl=(100,65535,65535) gm=10 sgp=76 maxGas=50000000000000 execV=3
+  v109: bin=[6..7] noExt=true depG=true tpMax=65536 tbl=(100,65535,1024) gm=11 sgp=76 maxGas=50000000000000 execV=3
+  v119: bin=[6..7] noExt=true depG=true tpMax=65536 tbl=(100,65535,1024) gm=11 sgp=76 maxGas=50000000000000 execV=4
+  v128: bin=[6..7] noExt=true depG=true tpMax=65536 tbl=(100,200,1024) gm=14 sgp=76 maxGas=50000000000000 execV=4
+  v138: bin=[6..7] noExt=true depG=true tpMax=65536 tbl=(100,200,1024) gm=15 sgp=76 maxGas=50000000000000 execV=4
+  v141: bin=[6..7] noExt=true depG=true tpMax=65536 tbl=(100,200,1024) gm=15 sgp=76 maxGas=50000000000000 execV=4
+  v142: bin=[6..7] noExt=true depG=true tpMax=65535 tbl=(100,200,1024) gm=15 sgp=76 maxGas=50000000000000 execV=4
+  v143: bin=[6..7] noExt=true depG=true tpMax=65535 tbl=(100,200,1024) gm=15 sgp=76 maxGas=50000000000000 execV=5
+  v144: bin=[6..7] noExt=true depG=true tpMax=65535 tbl=(100,200,1024) gm=15 sgp=76 maxGas=50000000000000 execV=5
+binaryConfig override:
+  v102: none=true true=true false=false
+verifierConfig signing:
+  v1 none: depG=false addBorrow=false regex=none
+  v1 sign: depG=true addBorrow=true regex=300
+gas cost tables & tiers:
+  v1 instr(0)=(1,3000) instr(3000)=(2,6000) instr(1e6)=(50,none)
+  gm=0: tiers=(8,8,7) oog=false legacyAbs=true upg=false bump=false nat701=false
+  gm=1: tiers=(8,8,7) oog=false legacyAbs=true upg=false bump=false nat701=false
+  gm=2: tiers=(8,8,7) oog=false legacyAbs=true upg=false bump=false nat701=false
+  gm=3: tiers=(8,8,7) oog=false legacyAbs=true upg=false bump=false nat701=false
+  gm=4: tiers=(10,10,9) oog=true legacyAbs=true upg=false bump=false nat701=false
+  gm=5: tiers=(9,9,8) oog=true legacyAbs=true upg=false bump=false nat701=false
+  gm=6: tiers=(5,3,4) oog=true legacyAbs=true upg=false bump=false nat701=false
+  gm=7: tiers=(5,3,4) oog=true legacyAbs=true upg=true bump=false nat701=false
+  gm=8: tiers=(6,3,5) oog=true legacyAbs=false upg=true bump=false nat701=false
+  gm=9: tiers=(6,3,5) oog=true legacyAbs=false upg=true bump=false nat701=true
+  gm=10: tiers=(6,3,5) oog=true legacyAbs=false upg=true bump=false nat701=true
+  gm=11: tiers=(6,3,5) oog=true legacyAbs=false upg=true bump=false nat701=true
+  gm=12: tiers=(6,3,5) oog=true legacyAbs=false upg=true bump=false nat701=true
+  gm=13: tiers=(6,3,5) oog=true legacyAbs=false upg=true bump=false nat701=true
+  gm=14: tiers=(6,3,5) oog=true legacyAbs=false upg=true bump=false nat701=true
+  gm=15: tiers=(6,3,5) oog=true legacyAbs=false upg=true bump=true nat701=true
+computation buckets:
+  cost(0) -> 1000
+  cost(1) -> 1000
+  cost(1000) -> 1000
+  cost(1001) -> 5000
+  cost(50000) -> 50000
+  cost(1000000) -> 1000000
+  cost(5000000) -> 5000000
+  cost(9999999) -> 5000000
+halfDigitsRounding:
+  round(0) = 1000
+  round(1) = 1000
+  round(999) = 1000
+  round(1000) = 1000
+  round(1001) = 1010
+  round(1050) = 1050
+  round(1999) = 2000
+  round(20000) = 20000
+  round(20001) = 20100
+  round(20500) = 20500
+  round(29999) = 30000
+  round(300000) = 300000
+  round(300001) = 300100
+  round(305500) = 305500
+  round(305501) = 305600
+  round(999999) = 1000000
+  round(1000000) = 1000000
+  round(1000001) = 1001000
+  round(1005000) = 1005000
+  round(1005001) = 1006000
+  round(1999999) = 2000000
+  round(10000001) = 10001000
+  round(100000001) = 100010000
+  round(18446744073709551615) = 18446744073709551615
+checkLimitInRange:
+  (1, 100, 10000) -> none
+  (255, 100, 10000) -> soft(255,100)
+  (2550000, 100, 10000) -> hard(2550000,10000)
+  (10000, 10000, 10000) -> hard(10000,10000)
+lookupFeature & nativeCost & derived:
+  package_upgrades: v1=false v3=true
+  enable_accumulators: v1=false v142=true
+  non-bool feature: none
+  bls_decode_g1: v1=none v41=52 v70=2848
+  clock_borrow: v141=none v142=52
+  newVmEnabled: v118=false v119=true allow: v137=false v138=true

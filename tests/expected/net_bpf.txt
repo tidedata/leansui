@@ -1,0 +1,3 @@
+bpf_encoding: ok
+bpf_vm_eval: ok
+ALL NET BPF TESTS PASSED

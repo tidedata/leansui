@@ -1,0 +1,29 @@
+342451158 as it is: a 84804-byte blob
+a group, then field 3: field 1, wire 3, bytes 1 to 6
+and then: field 3, wire 0, value 5
+and then: the end (bad false)
+a group that is never closed: no field (bad true)
+sequence_number (1) as an empty group: first sequence_number is not a varint; last sequence_number is not a varint
+digest (2) as an empty group: first digest is not a string; last digest is not a string
+summary (3) as an empty group: first field 3 is not length-delimited; last field 3 is not length-delimited
+signature (4) as an empty group: first field 4 is not length-delimited; last field 4 is not length-delimited
+contents (5) as an empty group: first field 5 is not length-delimited; last field 5 is not length-delimited
+a transaction (6) as an empty group: first field 6 is not length-delimited; last field 6 is not length-delimited
+objects (7) as an empty group: first field 7 is not length-delimited; last field 7 is not length-delimited
+an unknown field (8) as a group holding field 1: first accepted; last accepted
+a summary whose bcs (1) is a group: bad summary
+a summary whose bcs holds its name (1) as a group: bad summary
+a summary whose bcs holds its value (2) as a group: bad summary
+a summary whose bcs holds an unknown group (3): accepted
+a summary holding an unknown group (9): accepted
+a signature whose epoch (1) is a group: signature epoch is not a varint
+a signature whose signature (2) is a group: bad signature field
+a signature whose bitmap (3) is a group: bad signature field
+contents whose bcs (1) is a group: bad contents
+a transaction whose transaction (2) is a group: bad transaction
+a transaction whose effects (4) are a group: bad transaction
+a transaction whose events (5) are a group: bad transaction
+a transaction whose effects hold field 15 as a group: bad transaction
+a transaction holding an unknown group (3): accepted
+an object set whose object (1) is a group: bad object
+an object set holding an unknown group (2): accepted

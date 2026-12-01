@@ -1,0 +1,39 @@
+genesis committee 0: OK epoch=0 members=100 certSeq=0
+genesis V1 object 0x5: OK id=0x0000000000000000000000000000000000000000000000000000000000000005 v=1 ckpt=0 ep=0 type=0x0000000000000000000000000000000000000000000000000000000000000003::sui_system::SuiSystemState owner=Shared(initial_shared_version=1) contents=40B
+genesis V1 tampered payload: ERR(14) ObjectDigestMismatch
+genesis V1 wrong version: ERR(12) VersionMismatch
+advance BCS 0->1: OK epoch=1 members=100 certSeq=9769
+SUITC001 round-trip epoch 1: true (10460 bytes)
+SUITC001 bad magic refused: true
+SUITC001 truncated refused: true
+SUITC001 bad total stake refused: true
+SUITC001 bad G2 key refused: true
+advance proto 1324->1325: OK epoch=1325 members=123 certSeq=349941464
+advance ABI 1325->1326 ok=true matches_fixture=true
+advance non-eoe checkpoint: ERR(4) NotEndOfEpoch
+advance wrong-epoch proto: ERR(2) EpochMismatch
+advance bad BLS sig: ERR(3) BadCertificate
+mainnet Computer (BCS): OK id=0x9ca5cd4b906a533ede9945dc5c3c3f1f2212b8d7dc9eabe9dd6a7c6e2e811e41 v=1115932447 ckpt=350343518 ep=1326 type=0x75e5db3ffac98562781cb57b2039ab6bb8de4038168f4d2457a82cc4fca72916::computer::Computer owner=AddressOwner(0x27cba495cbb84791511bc415b79c6f19509b07e9dcff4e7147c1a8eb381758e6) contents=467B
+mainnet Computer (proto): OK id=0x9ca5cd4b906a533ede9945dc5c3c3f1f2212b8d7dc9eabe9dd6a7c6e2e811e41 v=1115932447 ckpt=350343518 ep=1326 type=0x75e5db3ffac98562781cb57b2039ab6bb8de4038168f4d2457a82cc4fca72916::computer::Computer owner=AddressOwner(0x27cba495cbb84791511bc415b79c6f19509b07e9dcff4e7147c1a8eb381758e6) contents=467B
+mainnet Vault (proto): OK id=0xaf54cc9a36cd0d905ee658ed155670128dba6d73caff0f3fe192db84a9e82281 v=1115932932 ckpt=350361596 ep=1326 type=0x75e5db3ffac98562781cb57b2039ab6bb8de4038168f4d2457a82cc4fca72916::vault::Vault owner=Shared(initial_shared_version=1115932447) contents=1031B
+mainnet Blob (proto): OK id=0xb522627722d305ec354f22aaf5fd1d2c7a269fe0bf6da6ed41e14014baf27235 v=1115865218 ckpt=350309895 ep=1326 type=0xfdc88f7d7cf30afab2f82e8380d11ee8f70efb90e863d1de8616fae1bb09ea77::blob::Blob owner=AddressOwner(0x27cba495cbb84791511bc415b79c6f19509b07e9dcff4e7147c1a8eb381758e6) contents=131B
+ABI Computer (BCS): status=0 id=0x9ca5cd4b906a533ede9945dc5c3c3f1f2212b8d7dc9eabe9dd6a7c6e2e811e41 v=1115932447 ckpt=350343518
+ABI Blob (proto): status=0 id=0xb522627722d305ec354f22aaf5fd1d2c7a269fe0bf6da6ed41e14014baf27235 v=1115865218 type=0xfdc88f7d7cf30afab2f82e8380d11ee8f70efb90e863d1de8616fae1bb09ea77::blob::Blob
+neg tampered object payload: ERR(14) ObjectDigestMismatch
+neg tampered object rebate: ERR(14) ObjectDigestMismatch
+neg tampered object version: ERR(12) VersionMismatch
+neg wrong expectedVersion: ERR(12) VersionMismatch
+neg wrong expectedObjectId: ERR(13) ObjectIdMismatch
+neg cross-tx wrong version: ERR(12) VersionMismatch
+neg object not in effects: ERR(11) ObjectNotInEffects
+neg tampered effects: ERR(9) EffectsDigestMismatch
+neg tx not in checkpoint: ERR(8) TxNotInCheckpoint
+neg wrong effects for tx in ckpt: ERR(9) EffectsDigestMismatch
+neg tampered contents: ERR(7) ContentDigestMismatch
+neg bad BLS signature: ERR(3) BadCertificate
+neg tampered summary: ERR(3) BadCertificate
+neg insufficient stake: ERR(3) BadCertificate
+neg wrong-epoch committee: ERR(2) EpochMismatch
+neg truncated object BCS: ERR(1) ParseError
+neg truncated summary BCS: ERR(1) ParseError
+ABI negative codes: badHdr=1 objDigest=14 epoch=2

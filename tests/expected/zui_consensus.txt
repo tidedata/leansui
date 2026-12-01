@@ -1,0 +1,29 @@
+PASS: committee 4/7/10000 thresholds
+PASS: StakeTracker deduplication & quorum
+PASS: BLAKE2b-256 digest & Ed25519 sign/verify
+PASS: ThresholdClock quorum advance & jump
+PASS: BlockManager out-of-order suspend & cascading unsuspend
+PASS: Mysticeti Direct Commit (round 1 via round 2 votes + round 3 certs)
+PASS: Mysticeti Direct Skip (quorum blames absent round-1 leader)
+PASS: Mysticeti Indirect Commit (round 1 undecided directly, committed via round 4 anchor)
+PASS: Linearizer topological order, deduplication & stake-weighted median
+PASS: CommitFinalizer quorum rejection votes & accepted/rejected partition
+PASS: LeaderScoring & LeaderSwapTable bad-node swap
+PASS: validateBlock positive & negative fault checks
+  sim4 honest (Ed25519): agree=true commits=10..10 proposed=48 txs=37
+PASS: 4-node honest simulation (real Ed25519)
+  sim4 stake-weighted (Ed25519): agree=true commits=10..10
+PASS: 4-node stake-weighted honest simulation (real Ed25519)
+  sim4 silent leader (f=1 < 4/3, Ed25519): agree=true honest=3 commits=9..9
+PASS: 4-node silent Byzantine leader simulation (real Ed25519)
+  sim4 Byzantine equivocator (f=1 < 4/3, Ed25519): agree=true honest=3 commits=8..8
+PASS: 4-node active Byzantine equivocator simulation (real Ed25519)
+  sim4 delayed out-of-order (Ed25519): agree=true commits=10..10 maxSuspended=3
+PASS: 4-node delayed out-of-order BlockManager simulation (real Ed25519)
+  sim7 honest stake-weighted (Ed25519): agree=true commits=8..8 proposed=70
+PASS: 7-node honest stake-weighted simulation (real Ed25519)
+  sim7 silent leader (f=1 < 7/3, Ed25519): agree=true honest=6 commits=7..7
+PASS: 7-node silent Byzantine leader simulation (real Ed25519)
+  sim7 Byzantine equivocator (f=1 < 7/3, Ed25519): agree=true honest=6 commits=5..5
+PASS: 7-node active Byzantine equivocator simulation (real Ed25519)
+ALL ZUI MYSTICETI CONSENSUS TESTS PASSED!

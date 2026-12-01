@@ -1,0 +1,60 @@
+ULEB128:
+  7f: 127 (1 bytes)
+  80 01: 128 (2 bytes)
+  ff ff ff ff 0f: 4294967295 (5 bytes)
+  80 00 (not shortest): bad ULEB128
+  ff ff ff ff 10 (over 2^32): bad ULEB128
+  80 80 80 80 80 (six bytes): bad ULEB128
+  80 (cut short): end of input
+  length 2^31 - 1: 2147483647 (5 bytes)
+  length 2^31: length too large
+bool, option, enum tag:
+  bool 1: ok, bool 2: bad bool
+  option tag 2: bad enum tag
+  tag 3 of 3 variants: bad enum tag
+UTF-8 (Rust str::from_utf8):
+  "héllo": ok
+  U+10FFFF: ok
+  overlong '/' (c0 af): bad UTF-8
+  overlong (e0 80 af): bad UTF-8
+  surrogate U+D800 (ed a0 80): bad UTF-8
+  above U+10FFFF (f4 90 80 80): bad UTF-8
+  cut inside a character: bad UTF-8
+  string longer than the input: end of input
+identifiers:
+  coin: ok, _x: ok, _: invalid value, 1a: invalid value, a-b: invalid value
+depth (TypeTag::vector nested):
+  498 vectors of bool: ok
+  499 vectors of bool: ok
+  500 vectors of bool: too deep
+trailing bytes:
+  bool then one more byte: trailing bytes
+checkpoint 9769:
+  as it is: ok
+  one byte appended: decode (trailing bytes at 264202)
+  last byte cut: decode (end of input at 264194)
+  transaction count not in shortest form: decode (bad ULEB128 at 11068)
+  intent scope 1 instead of 0: decode (invalid value at 12384)
+  user signature flag 4: decode (invalid value at 12384)
+  effects' transaction digest of length 31: decode (invalid value at 12613)
+  effects' transaction digest changed: digest_mismatch/effects_tx/1
+  a byte of transaction data changed: digest_mismatch/transaction/1
+  certificate bitmap cookie changed: decode (invalid value at 10831)
+  last byte of tx 1's events changed: digest_mismatch/events/1
+  an event's module name made 'a-…': decode (invalid value at 23700)
+  storage rebate of the last output object changed: digest_mismatch/output_object/1
+checkpoint 342451161 under the committee from 342451160 (all but the pairing): ok
+checkpoint 342451161:
+  as it is: ok
+  one byte appended: decode (trailing bytes at 93213)
+  last byte cut: decode (end of input at 93205)
+  transaction count not in shortest form: decode (bad ULEB128 at 2887)
+  intent scope 1 instead of 0: decode (invalid value at 92684)
+  user signature flag 4: decode (invalid value at 92684)
+  effects' transaction digest of length 31: decode (invalid value at 92758)
+  effects' transaction digest changed: digest_mismatch/effects_tx/14
+  a byte of transaction data changed: digest_mismatch/transaction/14
+  certificate bitmap cookie changed: decode (invalid value at 393)
+  last byte of tx 1's events changed: digest_mismatch/events/1
+  an event's module name made 'a-…': decode (invalid value at 5587)
+  storage rebate of the last output object changed: digest_mismatch/output_object/14

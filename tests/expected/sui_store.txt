@@ -1,0 +1,12 @@
+put 3: live=3 ecmh_eq=true
+update: live=3 latest=true v1=true v2=true ecmh_eq=true
+del/wrap: live=1 got2=true got3=true hist2=true ecmh_eq=true
+empty: live=0 ecmh_empty=true
+recover fast: live=2 head=true ecmh=true
+recover logs: live=2 head=true ecmh=true
+recover torn: live=2 size_trimmed=true obj1=true cp=true
+recover crc:  live=1 obj1=true obj2_rejected=true
+chk 0: live=592 head=true cp_eq=true ecmh_eq=true digest=1611a3dedbd5ac9d203afc933fbcdef5
+chk 342451157 v3: digest=7a75b83fdc765aa4d3a4ce08f7902ae4
+chk 342451160 v3: digest=62932f8716951e373d387bea2264ec7a
+disk persistence & mmap: ok

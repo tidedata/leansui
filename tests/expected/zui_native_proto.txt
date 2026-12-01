@@ -1,0 +1,27 @@
+PASS  h3: multi-frame DATA/HEADERS/SETTINGS/GOAWAY/WT round-trip
+PASS  h3: strict truncation & EOF rejection
+PASS  h3: SETTINGS WebTransport round-trip
+PASS  h3: SETTINGS duplicate-ID & forbidden-H2 rejection
+PASS  qpack: prefix integer single & multi-byte round-trips
+PASS  qpack: RFC 9204 B.1 exact byte parity
+PASS  qpack: static indexed + Huffman value + literal name
+PASS  qpack+wt: CONNECT headers round-trip & token precedence
+PASS  qpack: 0-dynamic-table & OOB rejections
+PASS  h3: unidirectional stream type headers
+PASS  wt: uni (0x54) & bidi (0x41) stream header round-trip
+PASS  wt: CLOSE_SESSION capsule & error code mapping
+PASS  zui/1: ClientHello & ServerHello BCS round-trip
+PASS  zui/1: Hello version/chain/minor/capability & key pinning
+PASS  agentpass: Ed25519 sign, BCS round-trip & verify
+PASS  agentpass: tamper, expiry, time-window, issuer & scope rejections
+PASS  agentpass: AuthGate token-bucket rate limiting & refill
+PASS  zui/1: NativeError 0..17 code bijection
+PASS  zui/1: all 11 NativeReq variants BCS round-trip
+PASS  zui/1: ProofBundle BCS round-trip
+PASS  zui/1: all NativeResp variants + proof & ErrorBody round-trip
+PASS  zui/1: PairRelay buffering, claim auth, expiry & framing
+PASS  sub: rejects pruned startSeq (< lowestRetained) with ErrPruned
+PASS  sub: credit backpressure, 0-credit refusal, grantCredits saturation & Tip
+PASS  sub: data-stream frame encode/decode round-trip
+PASS  fairq: starvation-free weighted round-robin & credit gating
+ALL TESTS PASSED

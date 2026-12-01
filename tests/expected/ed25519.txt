@@ -1,0 +1,24 @@
+pubkey 0: ok
+sign 0: ok
+verify 0: ok
+reject tampered msg 0: ok
+reject tampered sig 0: ok
+pubkey 1: ok
+sign 1: ok
+verify 1: ok
+reject tampered msg 1: ok
+reject tampered sig 1: ok
+pubkey 2: ok
+sign 2: ok
+verify 2: ok
+reject tampered msg 2: ok
+reject tampered sig 2: ok
+pubkey 3: ok
+sign 3: ok
+verify 3: ok
+reject tampered msg 3: ok
+reject tampered sig 3: ok
+rfc8032 test 1: ok
+5866666666666666666666666666666666666666666666666666666666666666
+f7ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff3f
+on the curve: 199 of 400 candidates; the symbol and decoding agree on 400

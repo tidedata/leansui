@@ -1,0 +1,43 @@
+wide arithmetic & gas meter:
+  u128 add_carry=(true,0,1) add_ov=false mul=(true,0,1) div2_64_10=(1844674407370955161,6)
+  u256 add_carry=(true,0,0,1) mul2_128=(true,1) div_rem=456
+  oog_meter: ok=false err=4002 ins=1 h=1 s=1
+genesis loaded: packages=3 modules=63 datatypes=91 functions=745
+  address::length: ok ret=[2000000000000000] gas=999999996 ins=2 hwm=(1,1) nat=0
+  ascii::char(65): ok ret=[41] gas=999999955 ins=11 hwm=(3,28) nat=0
+  ascii::char(200): err major=ABORTED(4016) sub=65536 gas=999999960 ins=9 hwm=(3,26) nat=0
+  ascii::string: ok ret=[0568656c6c6f] gas=999999131 ins=180 hwm=(3,581) nat=0
+  string::utf8: ok ret=[0b537569204d6f766520564d] gas=999999888 ins=8 hwm=(2,26) nat=1
+  string::try_utf8(ok): ok ret=[010b537569204d6f766520564d] gas=999999817 ins=22 hwm=(2,76) nat=1
+  string::try_utf8(bad): ok ret=[00] gas=999999894 ins=11 hwm=(2,34) nat=1
+  string::length: ok ret=[0b00000000000000] gas=999999976 ins=4 hwm=(2,17) nat=0
+  string::sub_string: ok ret=[044d6f7665] gas=999999608 ins=41 hwm=(3,163) nat=3
+  string::index_of: ok ret=[0400000000000000] gas=999999866 ins=7 hwm=(3,40) nat=1
+  vector::empty<u64>: ok ret=[00] gas=999999944 ins=1 hwm=(1,2) nat=1
+  vector::length<u64>: ok ret=[0300000000000000] gas=999999938 ins=1 hwm=(1,8) nat=1
+  vector::push_back<u64>: ok ret=[] mut=[0:040a0000000000000014000000000000001e000000000000002800000000000000] gas=999999931 ins=1 hwm=(0,0) nat=1
+  vector::pop_back<u64>: ok ret=[1e00000000000000] mut=[0:020a000000000000001400000000000000] gas=999999938 ins=1 hwm=(1,8) nat=1
+  vector::swap<u64>: ok ret=[] mut=[0:031e0000000000000014000000000000000a00000000000000] gas=999999947 ins=1 hwm=(0,0) nat=1
+  vector::reverse<u64>: ok ret=[] mut=[0:031e0000000000000014000000000000000a00000000000000] gas=999999795 ins=39 hwm=(3,140) nat=0
+  vector::destroy_empty(ok): ok ret=[] gas=999999947 ins=1 hwm=(0,0) nat=1
+  vector::destroy_empty(err): err major=ABORTED(4016) sub=3 gas=999999947 ins=1 hwm=(0,0) nat=1
+  bcs::to_bytes<u64>: ok ret=[080807060504030201] gas=999999972 ins=1 hwm=(1,10) nat=1
+  bcs::to_bytes<vec<u8>>: ok ret=[0403616263] gas=999999984 ins=1 hwm=(1,6) nat=1
+  hash::sha2_256(abc): ok ret=[20ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad] gas=999999906 ins=1 hwm=(1,34) nat=1
+  hash::sha3_256(abc): ok ret=[203a985da74fe225b2045c172d6bd390bd855f086e3e9d525b46bfe24511431532] gas=999999906 ins=1 hwm=(1,34) nat=1
+  math::pow(3,10): ok ret=[a9e6000000000000] gas=999999470 ins=111 hwm=(3,344) nat=0
+  math::sqrt(10000): ok ret=[6400000000000000] gas=999994600 ins=701 hwm=(4,4207) nat=0
+  math::sqrt_u128(2^64): ok ret=[00000000010000000000000000000000] gas=999983486 ins=1323 hwm=(4,14265) nat=0
+  math::divide_and_round_up(10,3): ok ret=[0400000000000000] gas=999999913 ins=14 hwm=(3,62) nat=0
+  math::diff(100,37): ok ret=[3f00000000000000] gas=999999940 ins=11 hwm=(3,42) nat=0
+  option::some<u64>(42): ok ret=[012a00000000000000] gas=999999941 ins=11 hwm=(2,42) nat=0
+  option::none<u64>: ok ret=[00] gas=999999985 ins=3 hwm=(2,10) nat=0
+  type_name::get<ascii::String>: ok ret=[4f303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030313a3a61736369693a3a537472696e67] gas=999999703 ins=1 hwm=(1,85) nat=1
+v7 enum & runtime errors:
+  v7::eval_enum(A,7): ok ret=[1500000000000000] gas=999999891 ins=20 hwm=(3,76) nat=0
+  v7::eval_enum(B,7): ok ret=[1800000000000000] gas=999999899 ins=18 hwm=(3,69) nat=0
+  v7::u128_mul_add: ok ret=[01000000000000000100000000000000] gas=999999967 ins=7 hwm=(3,20) nat=0
+  v7::u256_div_mod: ok ret=[5b1a04560e2db29defa7c64b3789410000000000000000000000000000000000] gas=999999902 ins=8 hwm=(4,83) nat=0
+  v7::add_u64(overflow): err major=ARITHMETIC_ERROR(4017) gas=999999977 ins=3 hwm=(3,17) nat=0
+  v7::div_u64(div0): err major=ARITHMETIC_ERROR(4017) gas=999999977 ins=3 hwm=(3,17) nat=0
+  v7::eval_enum(oog): err major=OUT_OF_GAS(4002) gas=0 ins=1 hwm=(1,8) nat=0

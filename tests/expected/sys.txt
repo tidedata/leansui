@@ -1,0 +1,14 @@
+file: true hello, file
+size 11, at 7: file
+appended: hello, file!
+unlinked: 0
+free space known: true
+fd 1000 is a tty: false
+clocks: true true
+random: 300 true
+pipe: through the pipe; child true exited 7
+listening: true true
+tcp: ping over tcp; client exited 0
+write to a closed pipe: errno 32
+udp: datagram from 127.0.0.1: true port matches: true
+refused: errno 111

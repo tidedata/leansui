@@ -1,0 +1,64 @@
+# Optional: lets the official Lean toolchain type-check this repository.
+#
+#   lake build
+#
+# Nothing here is needed to build or run the client. `make` does that with
+# leanc alone. This exists so every line of Lean in the repo can be checked
+# by the reference implementation, on any machine Lean runs on.
+name = "lean-sui-client"
+defaultTargets = ["Rt", "Lib", "Client", "Proofs"]
+
+[[lean_lib]]
+name = "Rt"
+srcDir = "rt"
+roots = ["Rt", "Darwin", "DarwinX64", "LinuxArm", "Wasm"]
+
+[[lean_lib]]
+name = "Lib"
+srcDir = "lib"
+globs = ["Crypto.+", "Encoding.+", "Move.+", "Net.+", "Sui.+", "Sys", "Ipc", "Fmt", "Tally", "Fast", "Cpu", "Wire", "Table"]
+
+[[lean_lib]]
+name = "Client"
+srcDir = "client"
+globs = ["Main", "Tiles", "Source", "Walkers", "Startup", "FetchTile", "VerifyTile", "P2pTile", "Dash", "HttpTile", "Args", "Follower", "RunCheckpoint", "RunBundle", "RunP2p", "RunStore", "RunReplay", "RunVerifyObject", "RunServe", "RunZui", "VerifyWasm", "FactsWasm"]
+
+[[lean_lib]]
+name = "Proofs"
+srcDir = "proofs"
+globs = ["Proofs.+"]
+moreLeanArgs = ["-M", "3072"]
+
+# Host helper for the epoch bundle (tools/epochs), built only on request:
+#   lake build epochs
+[[lean_exe]]
+name = "epochs"
+srcDir = "tools/epochs"
+root = "Epochs"
+
+# Signature conformance runner (zui sig/zk suites), built only on request:
+#   lake build usersigconf
+[[lean_exe]]
+name = "usersigconf"
+srcDir = "tools/usersig"
+root = "Conf"
+
+# Crypto benchmarks (tools/bench), built only on request:
+#   lake build bench && .lake/build/bin/bench
+[[lean_exe]]
+name = "bench"
+srcDir = "tools/bench"
+root = "Bench"
+
+# Corpus conformance runner (tools/conformance; the leanc build is the one the corpus runs use),
+# built only on request, for timing official Lean on the same work:
+#   lake build conformance
+[[lean_lib]]
+name = "Conformance"
+srcDir = "tools/conformance"
+roots = ["ConfJson", "ConfBls", "ConfCommittees", "ConfVerify", "ConfCommittee", "ConfTruth", "ConfChain", "ConfConvert", "ConfBcs", "ConfSync", "ConfHash", "ConfRun", "ConfUserSig", "ConfMain"]
+
+[[lean_exe]]
+name = "conformance"
+srcDir = "tools/conformance"
+root = "MainLean"

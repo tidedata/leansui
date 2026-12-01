@@ -1,0 +1,13 @@
+7 x true false leaf 0 0 0 0 65 0
+red
+0 42
+pair 0 0 0
+0 0 0 43
+1 0 7
+12 122
+false 75 7 5 3 9 0
+true 12 7 2 3 2 1
+42 32873
+0 true 5 1
+false at 6
+19

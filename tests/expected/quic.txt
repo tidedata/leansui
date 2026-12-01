@@ -1,0 +1,17 @@
+rfc9001 client_secret=c00cf151ca5be075ed0ebfb5c80323c42d6b7db67881289af4008f1f6c357aea
+rfc9001 client_key=1f369613dd76d5467730efcbe3b1a22d
+rfc9001 client_iv=fa044b2f42a3fd3b46fb255c
+rfc9001 client_hp=9f50449e04a0e810283a1e9933adedd2
+rfc9001 server_secret=3c199828fd139efd216c155ad844cc81fb82fa8d7446fa7d78be803acdda951b
+rfc9001 server_key=cf3a5331653c364c88f0f379b6067e37
+rfc9001 server_iv=0ac1493ca1905853b0bba03e
+rfc9001 server_hp=c206b8d9b9f0f37644430b490eeaa314
+quinn_initial match=true len=51
+rfc9001 retry_tag=04a265ba2eff4d829058fb3f0f2496ba
+chacha roundtrip=true hp_preserved=true key_rotated=true
+varint=8/8
+expand_pn=2821692210 match=true
+pnset ranges=2 largest=11 has4=true has7=false
+recvbuf before=0 full=helloworld complete=true after_consume=world
+x509 len=262 ok=true wrong_name=name mismatch bad_sig=bad signature
+initial_dgram len=1200 long_hdr=true

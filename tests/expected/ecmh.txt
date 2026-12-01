@@ -1,0 +1,16 @@
+empty acc:    0000000000000000000000000000000000000000000000000000000000000000
+empty digest: 66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925
+generator:    e2f2ae0a6abc4e71a884a961c500515f58e30b6aa582dd8db6a65945e08d2d76
+gen decode:   true
+one/0 acc:    c29fef49ca6d648f79101fb5c0dae167a0eeabdcb086b41c60d883547766f87e
+one/0 digest: f5047cf194519fbaed92ea6fec4de303be40f5427734f606ccfd4fcb446bbb97
+one/1 acc:    8472865eba3c2c54e55e71e4ae6b1f88c6e8a8e44c493b59bc46b835e168681d
+one/1 digest: dce28382b0d761c0986d55f8f00c32f1359c0789119372d24ba489fc9f76fd2b
+one/3 acc:    ba66e4ca4049eb9f52358025d2d442413088597d657bdbfceea9f4d227bd2243
+one/3 digest: 7c3cb0f9acf7c00182cdd6c2240e7d4ca301692686a3216dea4f4b2046bff587
+order indep:  true true
+insertAll:    true
+union:        true
+remove->zero: true true
+known acc:    true
+rejections:   true true true true true true

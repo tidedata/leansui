@@ -1,0 +1,17 @@
+client hello record: type 22 version 769 length 218
+client hello: 010000d6030327466584a3c2e10524436281a0bfde0221405f7e9dbcdbfa1e3d5c7b9ab9d8f72038577695b4d3f21635547392b1d0ef133251708faecdec102f4e6d8cabcae90d000413031301010000890000001f001d00001a636865636b706f696e74732e6d61696e6e65742e7375692e696f002b0003020304000a00040002001d000d001400120403080404010503080505010806060108070010000b000908687474702f312e31002d00020101003300260024001d0020a2e92262d4da1f6469d5ca153bf64f1f29c1d30c33d8991340d1ab9493aa836f
+  server_name 001d00001a636865636b706f696e74732e6d61696e6e65742e7375692e696f
+  supported_versions 020304 supported_groups 0002001d
+  key_share holds our public key: true
+after HelloRetryRequest: state 0 , record version 771
+  second hello echoes the cookie: true
+  and differs from the first only by it: true
+after the server's flight: state 6 , suite 4867
+  client Finished as the server expects it: true
+ticket, data, KeyUpdate, data: state 6 , received [hello again]
+  the client's answer under its old keys: [22:1800000100][bad]
+  and under its new keys: [23:72657175657374]
+KeyUpdate with request_update 2: state 8 malformed KeyUpdate
+KeyUpdate without request, close_notify: state 7 , client sent 0 bytes
+TLS 1.2 ServerHello: state 8 the server does not speak TLS 1.3
+handshake_failure alert: state 8 the server sent alert 40

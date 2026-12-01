@@ -1,0 +1,36 @@
+text-1: 26015 bytes to 60000: the original
+text-19: 22539 bytes to 60000: the original
+code-3: 10859 bytes to 37678: the original
+code-22: 9522 bytes to 37678: the original
+binary-9: 429 bytes to 1256: the original
+skewed-3: 116768 bytes to 332000: the original
+skewed-long: 105301 bytes to 332000: the original
+zeros: 34 bytes to 300000: the original
+random: 50014 bytes to 50000: the original
+empty: 13 bytes to 0: the original
+one-byte: 14 bytes to 1: the original
+fast: 40046 bytes to 61256: the original
+no-checksum: 10418 bytes to 37678: the original
+two-frames: 26444 bytes to 61256: the original
+skippable: 26030 bytes to 60000: the original
+15 of 15 give back the original; 15 also when fed in pieces
+cut short at 40 places: 40 refused
+not Zstandard at all: not a Zstandard stream
+400 damaged streams: 400 refused, 0 decoded, digest 0
+a block of 3.3 MB from 9 bytes, window 1 KiB: a block's output is larger than the block maximum
+the same, window 2 MiB: a block's output is larger than the block maximum
+1 MiB of repeated literals in a 5-byte block: more literals than the block maximum
+an RLE block of 128 KiB under a 1 KiB window: a block larger than the block maximum (the window, or 128 KiB)
+content size 5 declared, 4 bytes given: the frame's output is not the content size it declares
+text-1 with its checksum's last byte changed: the frame's content checksum does not match
+text-1 into at most 1000 bytes: more than 1000 bytes of output; into at most 60000: 60000 bytes
+200 empty frames with 128 and 64 MiB windows: 0 bytes, '', under 5 s: yes
+a count of 0 that ends the block: 1 bytes
+a count of 0 and then 2 more bytes: bytes after a sequence count of zero
+a count of 0 and then a lone 01: bytes after a sequence count of zero
+a count of 0 in two bytes: 1 bytes
+a two-byte count whose second byte is past the block: truncated sequences
+a 78-byte frame (zstd -19 --long=20) with a block's modes byte 0x00: 380000 bytes
+the same with the modes byte 0x02: reserved bits set in the sequence modes
+the same with the modes byte 0x01: reserved bits set in the sequence modes
+no-checksum with byte 279 0xeb changed to 0xfb (the first of four streams has bits left): corrupt literals

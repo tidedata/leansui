@@ -1,0 +1,7 @@
+eoe 9769 commitment: none
+eoe 342451160 commitment: c5ebefd081a5d356fd04e62a8c2f8263
+manifest: ok=true epoch=0 files=8 parts=4 pErr=true
+load zstd: ok=true objs=40 wrapped=2 live=40 sample_eq=true digest=06710932bf0f41396d9bf48767a5a592
+live ecmh == store ecmh: true
+rejections: man=true sha3=true ecmh=true epoch=true wrap=true ref=true
+disk snapshot restore (1 vs 4 workers): ok

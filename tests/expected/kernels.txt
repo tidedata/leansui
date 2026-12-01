@@ -1,0 +1,19 @@
+sha256 blocks: 10000 cases, 0 differ
+blake2b absorb: 10000 cases, 0 differ
+fp mul: 20000 cases, 0 differ
+fp add: 20000 cases, 0 differ
+fp sub: 20000 cases, 0 differ
+fp sqr: 20000 cases, 0 differ
+fp mul and sqr, any 384-bit inputs: 40000 cases, 0 differ
+fp pow: 10000 cases, 0 differ
+fp2 mul sqr add sub mulByXi: 10000 cases, 0 differ
+fp6 mul: 10000 cases, 0 differ
+fp12 mul: 10000 cases, 0 differ
+fp12 sqr: 10000 cases, 0 differ
+fp12 mulByLine: 10000 cases, 0 differ
+fp12 cyclotomicSqr: 10000 cases, 0 differ
+zeroRun: 10000 cases, 0 differ
+plainRun: 10000 cases, 0 differ
+sameAt: 10000 cases, 0 differ
+crc32c: 10000 cases, 0 differ
+chacha20 xorStream: 2000 cases, 0 differ

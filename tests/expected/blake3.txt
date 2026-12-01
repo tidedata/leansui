@@ -1,0 +1,5 @@
+official vectors: 35 of 35 agree, each to 131 bytes of output
+the hash is the first 32 bytes of the output: true
+of nothing: af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262
+sixteen at a time: 8 of 8 inputs hash the same, to 32 bytes and to 2048
+hashed together: 8 of 8 as when hashed alone

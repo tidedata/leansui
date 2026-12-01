@@ -1,0 +1,9 @@
+case_a_disjoint: [[0,1,2,3,4,5,6,7]] total=8 waves=1 maxW=8 par=8
+case_b_chain: [[0],[1],[2],[3],[4]] total=5 waves=5 maxW=1 par=0
+case_c_mixed: [[0],[1,2,3],[4,5],[6],[7,8]] total=9 waves=5 maxW=3 par=7
+case_d_hazards: rr=[[0,1,2,3]] rw=[[0],[1]] wr=[[0],[1]] ww=[[0],[1]]
+extract_tx_access: ptb(serial=false,r=2,w=3) pub(serial=true) ccp(serial=true)
+pipe_codec: ok=true bytes=328
+fixture_342451158: total=17 waves=12 maxW=4 par=7 matched=3/3 par_eq_serial=true
+fixture_342451159: total=26 waves=19 maxW=5 par=10 matched=4/4 par_eq_serial=true
+fixture_342451161: total=15 waves=10 maxW=5 par=7 matched=1/1 par_eq_serial=true

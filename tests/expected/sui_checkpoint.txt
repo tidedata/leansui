@@ -1,0 +1,9 @@
+0: epoch 0, 1 txs, 592 objects, 1 signatures: 601 of 601 truth lines equal
+9769: epoch 0, 2 txs, 106 objects, 2 signatures: 120 of 120 truth lines equal
+9770: epoch 1, 1 txs, 2 objects, 1 signatures: 11 of 11 truth lines equal
+342451157: epoch 1303, 35 txs, 341 objects, 35 signatures: 510 of 510 truth lines equal
+342451158: epoch 1303, 17 txs, 102 objects, 18 signatures: 184 of 184 truth lines equal
+342451159: epoch 1303, 26 txs, 151 objects, 27 signatures: 274 of 274 truth lines equal
+342451160: epoch 1303, 30 txs, 514 objects, 32 signatures: 660 of 660 truth lines equal
+342451161: epoch 1304, 15 txs, 121 objects, 15 signatures: 193 of 193 truth lines equal
+8 of 8 checkpoints agree with the truth in every line

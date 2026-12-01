@@ -1,0 +1,7 @@
+empty block=00 frame=
+0x12 block=010012 frame=ff060000734e61507059010500000931166c12
+0x00 frame=ff060000734e6150705901050000d28f254900
+roundtrip block=9/9 frame=9/9
+compressed chunk type=0 ok=true len=29
+skippable ok=true
+errors: hdr=stream header crc=checksum chunk=unsupported chunk maxOut=too large

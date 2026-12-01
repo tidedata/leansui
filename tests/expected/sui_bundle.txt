@@ -1,0 +1,36 @@
+bundle: 2106644 bytes, well formed, genesis 642945 bytes, 158 keys, 1324 epochs
+entry 0 ends epoch 0 at 9769; entry 1303 ends 1303 at 342451160; last ends 1323 at 349585156
+epoch of 9769: 0, of 9770: 1, of 342451160: 1303, of 342451161: 1304, of 999999999: 1324
+entry at 342451160: 1303; at 342451159: 1324 (none = 1324)
+entry 0 and 9769.chk: summary digest equal, certificate bytes equal
+entry 1303 and 342451160.chk: summary digest equal, certificate bytes equal
+genesis: committee 0 (100 members), next entry 0, last checkpoint 0
+  committee 0 equals committees.jsonl: true
+after entry 0: committee 1 (100 members), next entry 1, last checkpoint 9769
+  committee 1 equals committees.jsonl: true
+  pairings 2
+trusted 341374210: committee 1301 (125 members), next entry 1301, last checkpoint 341374210
+  step: committee 1302 (125 members), next entry 1302, last checkpoint 341729440
+  step: committee 1303 (125 members), next entry 1303, last checkpoint 342086715
+  step: committee 1304 (125 members), next entry 1304, last checkpoint 342451160
+  committee 1304 equals committees.jsonl: true
+  last digest 992f08b9a2dfe110905d07022b8d3941e7927f5675cc8fbc6868ac78b41ea976
+trusted with a wrong digest: refused: checkpoint 341374210's summary digest is not the trusted one
+trusted at a checkpoint that ends no epoch: refused: checkpoint 341374211 is not an end-of-epoch checkpoint in the bundle
+entry 1301 with a signature bit flipped: refused: entry 1301 (end of epoch 1301, checkpoint 341729440): decode
+entry 1301 with one vote moved (54, 43 -> 55, 42): refused: entry 1301 (end of epoch 1301, checkpoint 341729440): bad_signature
+genesis with another anchor: refused: genesis checkpoint is not the anchored one (summary digest differs)
+cut by one byte: entry 1323 cut short
+one byte more: bytes after the last entry
+first key twice: key table not strictly ascending at 1
+not a bundle: not an epoch bundle
+-- the walk in parts
+entries 1301 to 1303, part 0 of 2: passed, 1 certificates, 1 pairings
+entries 1301 to 1303, part 1 of 2: passed, 2 certificates, 2 pairings
+the same, entry 1301's signature flipped, part 1 (holds 1301): entry 1301 (end of epoch 1301, checkpoint 341729440): decode
+the same, part 0 (holds 1302 only): passed
+one vote moved in entry 1301, part 1: entry 1301 (end of epoch 1301, checkpoint 341729440): bad_signature
+genesis and entries 0 to 1, part 0 of 2: passed, 2 certificates, 2 pairings
+genesis and entries 0 to 1, part 1 of 2: passed, 1 certificates, 1 pairings
+report encoded and decoded: true
+the last entry names committee 1324 (123 members); it ends epoch 1323 at 349585156

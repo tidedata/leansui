@@ -1,0 +1,270 @@
+name: Hardware & Linux Kernel-Bypass CI
+
+on:
+  push:
+    branches:
+      - main
+      - limits/hardware-ci
+  workflow_dispatch:
+
+jobs:
+  linux-x86_64:
+    name: Linux x86-64 (slot ${{ matrix.slot }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        slot: [1, 2, 3, 4]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install build & network tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq gcc iproute2 ethtool
+
+      - name: Inspect physical host hardware, kernel & NIC
+        run: |
+          echo "=== uname ==="
+          uname -a
+          echo "=== /proc/version ==="
+          cat /proc/version
+          echo "=== lscpu ==="
+          lscpu | grep -E 'Architecture|Model name|CPU\(s\)|Flags' || true
+          echo "=== /proc/cpuinfo summary ==="
+          grep -m1 '^model name' /proc/cpuinfo || true
+          grep -m1 '^flags' /proc/cpuinfo || true
+          echo "=== Network interfaces & default route ==="
+          ip -br link
+          ip route
+          DEF_IF=$(ip route | awk '/^default/ {print $5; exit}')
+          if [ -n "$DEF_IF" ]; then
+            echo "Default NIC: $DEF_IF"
+            ethtool -i "$DEF_IF" || true
+          fi
+          for nic in $(ls /sys/class/net | grep -v '^lo$'); do
+            echo "--- ethtool -i $nic ---"
+            ethtool -i "$nic" 2>/dev/null || true
+          done
+
+      - name: Configure 2 MiB HugePages & veth pair for AF_XDP + eBPF
+        run: |
+          sudo sysctl -w vm.nr_hugepages=512
+          grep -E 'HugePages_|Hugepagesize' /proc/meminfo
+          sudo ip link del veth0 2>/dev/null || true
+          sudo ip link add veth0 type veth peer name veth1
+          sudo ip addr add 10.200.0.1/24 dev veth0
+          sudo ip addr add 10.200.0.2/24 dev veth1
+          sudo ip link set veth0 up
+          sudo ip link set veth1 up
+          sudo ethtool -K veth0 tx off rx off || true
+          sudo ethtool -K veth1 tx off rx off || true
+          ip -br addr show dev veth0
+          ip -br addr show dev veth1
+
+      - name: Build leanc (host + freestanding C) & verify bootstrap/leanc seed
+        run: |
+          make build/leanc-host
+          make build/leanc-c
+          make verify-seed
+          build/leanc-c -v -I rt -I lib -I client -o build/leansui client/Main.lean
+          build/leanc-host --target x86_64-linux -I rt -I lib -I client -o build/leansui.from-host client/Main.lean
+          cmp build/leansui build/leansui.from-host
+          echo "leanc-host, leanc-c, and bootstrap/leanc all emit identical client ELF ($(sha256sum < build/leansui | cut -c1-16)...)"
+          build/leanc-c -I rt -I lib -o build/hw-probe-x86_64-linux tools/hw-probe/HwProbe.lean
+          build/leanc-host --target arm64-linux -I rt -I lib -o build/hw-probe-arm64-linux tools/hw-probe/HwProbe.lean
+          build/leanc-c -I rt -I lib -o build/bench tools/bench/Bench.lean
+          ./build/leansui cpu
+
+      - name: Run full Lean test suite, backend checks & offline follower tests
+        run: |
+          LEANC=build/leanc-c tests/run.sh
+          LEANC=build/leanc-c LEANC_FLAGS="--target x86_64-linux" tests/backend/run.sh
+          tests/follow_dir.sh build/leansui
+          tests/follow_signals.sh build/leansui
+
+      - name: Run HwProbe (AVX-512/IFMA/ADX/SHA-NI, io_uring, MAP_HUGETLB, affinity, AF_XDP veth, live QUIC/Anemo)
+        run: |
+          sudo ./build/hw-probe-x86_64-linux --xdp-iface veth0 --xdp-peer veth1 --live --strict-linux
+
+      - name: Live Sui mainnet P2P (io_uring & socket) + follow --pin-cores --hugepages
+        run: |
+          echo "=== leansui p2p --verify --transport io_uring ==="
+          timeout 60 ./build/leansui p2p --verify --transport io_uring
+          echo "=== leansui p2p --verify --transport socket ==="
+          timeout 60 ./build/leansui p2p --verify --transport socket
+          echo "=== leansui follow --duration 12 --plain --pin-cores --hugepages ==="
+          sudo ./build/leansui follow --duration 12 --plain --pin-cores --hugepages > build/follow-live.log 2>&1 &
+          FPID=$!
+          sleep 6
+          echo "--- live process CPU affinity & HugePages during follow ---"
+          for p in $(pgrep -f "build/leansui follow" || true); do
+            echo "pid $p: $(grep '^Cpus_allowed_list:' /proc/$p/status 2>/dev/null || true)"
+          done
+          grep -E 'HugePages_(Total|Free|Rsvd)' /proc/meminfo
+          wait "$FPID"
+          cat build/follow-live.log
+
+      - name: Run tools/bench
+        run: |
+          ./build/bench
+
+      - name: Probe cloud NICs for AF_XDP zero-copy / copy support
+        run: |
+          VF_NIC=$(ip -br link | awk '/SLAVE/ {print $1; exit}')
+          if [ -n "$VF_NIC" ]; then
+            echo "=== Probing SR-IOV VF $VF_NIC ==="
+            sudo ./build/hw-probe-x86_64-linux --probe-nic-only "$VF_NIC" || true
+          fi
+          DEF_IF=$(ip route | awk '/^default/ {print $5; exit}')
+          if [ -n "$DEF_IF" ]; then
+            echo "=== Probing default NIC $DEF_IF ==="
+            sudo ./build/hw-probe-x86_64-linux --probe-nic-only "$DEF_IF" || true
+          fi
+
+      - name: Cleanup veth & HugePages
+        if: always()
+        run: |
+          sudo ip link del veth0 2>/dev/null || true
+          sudo sysctl -w vm.nr_hugepages=0 || true
+
+  linux-arm64:
+    name: Linux arm64 (native AArch64)
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 25
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install build & network tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq gcc iproute2 ethtool qemu-user-static || sudo apt-get install -y -qq gcc iproute2 ethtool
+
+      - name: Inspect physical AArch64 host hardware, kernel & NIC
+        run: |
+          uname -a
+          cat /proc/version
+          lscpu | grep -E 'Architecture|Model name|CPU\(s\)|Flags' || true
+          grep -m1 '^Features' /proc/cpuinfo || true
+          ip -br link
+          ip route
+          for nic in $(ls /sys/class/net | grep -v '^lo$'); do
+            echo "--- ethtool -i $nic ---"
+            ethtool -i "$nic" 2>/dev/null || true
+          done
+
+      - name: Configure 2 MiB HugePages & veth pair for AF_XDP + eBPF
+        run: |
+          sudo sysctl -w vm.nr_hugepages=512
+          grep -E 'HugePages_|Hugepagesize' /proc/meminfo
+          sudo ip link del veth0 2>/dev/null || true
+          sudo ip link add veth0 type veth peer name veth1
+          sudo ip addr add 10.200.0.1/24 dev veth0
+          sudo ip addr add 10.200.0.2/24 dev veth1
+          sudo ip link set veth0 up
+          sudo ip link set veth1 up
+          sudo ethtool -K veth0 tx off rx off || true
+          sudo ethtool -K veth1 tx off rx off || true
+          ip -br addr show dev veth0
+          ip -br addr show dev veth1
+
+      - name: Build leanc-host, native arm64-linux binaries & verify bootstrap/leanc seed
+        run: |
+          make build/leanc-host
+          build/leanc-host --target arm64-linux -v -I rt -I lib -I client -o build/leansui-arm64-linux client/Main.lean
+          build/leanc-host --target arm64-linux -I rt -I lib -o build/hw-probe-arm64-linux tools/hw-probe/HwProbe.lean
+          build/leanc-host --target x86_64-linux -I rt -I lib -o build/hw-probe-x86_64-linux tools/hw-probe/HwProbe.lean
+          build/leanc-host --target arm64-linux -I rt -I lib -o build/bench-arm64-linux tools/bench/Bench.lean
+          ./build/leansui-arm64-linux cpu
+          if command -v qemu-x86_64-static >/dev/null 2>&1; then
+            build/leanc-host --target x86_64-linux -I rt -I lib -I client -o build/leansui.from-host client/Main.lean
+            qemu-x86_64-static bootstrap/leanc -I rt -I lib -I client -o build/leansui.from-seed client/Main.lean
+            cmp build/leansui.from-host build/leansui.from-seed
+            echo "bootstrap/leanc (via qemu-x86_64-static) agrees bit-for-bit with arm64-hosted leanc-host"
+          fi
+
+      - name: Run full Lean test suite, backend checks & offline follower tests
+        run: |
+          LEANC=build/leanc-host LEANC_FLAGS="--target arm64-linux" tests/run.sh
+          LEANC=build/leanc-host LEANC_FLAGS="--target arm64-linux" tests/backend/run.sh
+          tests/follow_dir.sh build/leansui-arm64-linux
+          tests/follow_signals.sh build/leansui-arm64-linux
+
+      - name: Run HwProbe (AArch64 crypto, io_uring, MAP_HUGETLB, affinity, AF_XDP veth, live QUIC/Anemo)
+        run: |
+          sudo ./build/hw-probe-arm64-linux --xdp-iface veth0 --xdp-peer veth1 --live --strict-linux
+
+      - name: Live Sui mainnet P2P (io_uring & socket) + follow --pin-cores --hugepages
+        run: |
+          timeout 60 ./build/leansui-arm64-linux p2p --verify --transport io_uring
+          timeout 60 ./build/leansui-arm64-linux p2p --verify --transport socket
+          sudo ./build/leansui-arm64-linux follow --duration 12 --plain --pin-cores --hugepages > build/follow-live.log 2>&1 &
+          FPID=$!
+          sleep 6
+          for p in $(pgrep -f "build/leansui-arm64-linux follow" || true); do
+            echo "pid $p: $(grep '^Cpus_allowed_list:' /proc/$p/status 2>/dev/null || true)"
+          done
+          grep -E 'HugePages_(Total|Free|Rsvd)' /proc/meminfo
+          wait "$FPID"
+          cat build/follow-live.log
+
+      - name: Run tools/bench
+        run: |
+          ./build/bench-arm64-linux
+
+      - name: Probe cloud NICs for AF_XDP zero-copy / copy support
+        run: |
+          VF_NIC=$(ip -br link | awk '/SLAVE/ {print $1; exit}')
+          if [ -n "$VF_NIC" ]; then
+            echo "=== Probing SR-IOV VF $VF_NIC ==="
+            sudo ./build/hw-probe-arm64-linux --probe-nic-only "$VF_NIC" || true
+          fi
+          DEF_IF=$(ip route | awk '/^default/ {print $5; exit}')
+          if [ -n "$DEF_IF" ]; then
+            echo "=== Probing default NIC $DEF_IF ==="
+            sudo ./build/hw-probe-arm64-linux --probe-nic-only "$DEF_IF" || true
+          fi
+
+      - name: Cleanup veth & HugePages
+        if: always()
+        run: |
+          sudo ip link del veth0 2>/dev/null || true
+          sudo sysctl -w vm.nr_hugepages=0 || true
+
+  macos-arm64:
+    name: macOS arm64 (native + wasm32)
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js for wasm32 suite
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Inspect macOS host hardware
+        run: |
+          uname -a
+          sysctl -n machdep.cpu.brand_string
+          node -v
+
+      - name: Build & run CPU report
+        run: |
+          make build/leanc-host
+          make build/leansui-arm64
+          ./build/leansui-arm64 cpu
+
+      - name: Run full macOS arm64 test suite + follower + HwProbe
+        run: |
+          make test-arm64
+          make test-follow-arm64
+          make test-hw-probe HW_PROBE_FLAGS="--live"
+
+      - name: Run full wasm32 test suite (scalar + SIMD128 + leanverify.wasm)
+        run: |
+          make test-wasm

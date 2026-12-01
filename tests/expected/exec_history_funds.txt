@@ -1,0 +1,18 @@
+coin_res_primitives: ok
+funds_wd_transfer: ok comp=1000000 stor=988000 acc_writes=2
+funds_wd_sponsor_redeem: ok written=2 comp=1000000
+funds_wd_conservation_guard: ok
+funds_wd_insufficient: ok comp=0
+ab_gas_pure: ok comp=1000000 stor=0 split_debit=6000000
+ab_gas_transfer_gascoin: ok comp=1000000 stor=988000 out_bal=48012000
+cr_gas_pure: ok comp=1000000 stor=988000
+cr_gas_mixed_concrete_first: ok out_gas_bal=52011901 cr_split=45000000
+cr_gas_mixed_cr_first: ok comp=1000000 rebate=987901 net_merge=9987901
+ab_gas_abort_rollback: ok comp=1000000
+gascoin_by_value_guard: ok
+missing_pkg_detect: ok count=2
+missing_df_child_detect: ok bound=77
+verify_certified_digest: ok (accept=1, refuse_tampered=3)
+verify_bls_and_retry: ok (computer+vault+0x2+0x1 verified, tampered refused)
+history_fetch_wire: ok
+ALL EXEC HISTORY & FUNDS TESTS PASSED

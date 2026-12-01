@@ -1,0 +1,30 @@
+the file: 780639485bf2fc605d5bc1e7
+reads: 47534/210876846/3334017085839882670 37305/3758920121/9596683511285977529 34094/4292052270/16761263426307851566 397/1996751245/13604834422800253325 1025/3547792385/53143884464063489 54135/3457471351/810911322999 48334/48334/48334 188/188/188 0/0/0 0/0/0
+writes: aa8b804a12554c484706b021; the original is untouched: 780639485bf2fc605d5bc1e7
+high halves: 18446744073709551614 1305938385386173474 0 1
+add32: d2bf0f083718e0b07eb80dc3
+xor: 295ac61c1b9afe120fabe8f1
+ror32: 9d78bc4747490a28e95e6471
+and: 99771cca1ed60bb740334238
+add16, sub16: ad6c7fc90cf37cc60ca0e75b
+add64, srl64, sll64: d32818cc86c700bb6183c35f
+in place, and the last register: d9dea0914dc582badd47cf91
+madd52lo, madd52hi: 4fed52e25b7dae661b3d865a
+move, set32, add32x3, xorRor32: fea1ebb533be308cfa8dcd17
+interleaving and picking quarters: 372c3e3d93b1eec800d9ed05
+the quarter-round: ab58056f12d71f05b8fda997
+counts past the width: e42f369c8bc60d6a0a4febac
+the quarter-round on repeated registers: 62f69ba3768e607ba1e12763
+and the file they started from: 780639485bf2fc605d5bc1e7
+sha256Blocks: 13e0925da8e8b0f852e3e7cac0f828c8049c33231787a2b4cb98874678354955..., the instructions agree: true
+sameAt: sssdsdsdsdsdsdsdsssdsdsdsdsdsdsdsssdsdsdsdsdsdsdsssdsdsdsdsdsdsdsssdsdsdsdsdsdsdsssdsdsdsdsdddddsssddddddddddddd
+noted and recalled: 41 41
+zeroRun and plainRun: 60998 over every position, 0 wrong
+mulMont381: 3049 products 465c385d45f9da11e1119320, 0 differ from the definition
+addMod381, subMod381: 6098 sums d4d6e1869033ee36dc29fa0f, differences 0efb7afc69d08e933c17955b, 0 differ from the definitions
+sha512Blocks: 11f65792bfb81f6a0e965323, 0 differ from the definition
+blake2bBlocks: 802c001ab3eeea6c40990688, 0 differ from the definition
+mul25519, sq25519: 2000 pairs 4575af6b782c6f6a5064f7c3, 0 differ from the definitions
+fpMul8: 05902f42ae2f8e85596f70a9, REDC (official Lean): true
+powMany: 542aa89474926b945459fab5, the same as Fp.pow: true, 2^448 mod p: true
+sha with SHA and no AVX: true, with AVX2 and no SHA: false, this processor: true
